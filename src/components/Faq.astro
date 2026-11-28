@@ -1,0 +1,35 @@
+---
+import { faq } from '../data/content';
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <div>
+      <span class="label"><b>[07]</b> FAQ</span>
+      <h2 class="h2" id="faq-title" data-split>Quick answers <span class="soft">for recruiters.</span></h2>
+    </div>
+    <div class="list">
+      {faq.map((f, i) => (
+        <details class="item" open={i === 0}>
+          <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .soft { color: var(--muted); }
+  .list { border-top: 1px solid var(--line-2); }
+  .item { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding-block: var(--s5); cursor: pointer; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 500; letter-spacing: -0.025em; transition: color 0.3s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--blue); }
+  .pm { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform 0.4s var(--ease); }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { transform: rotate(0deg); }
+  .a { padding-bottom: var(--s5); color: var(--ink-2); max-width: 60ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

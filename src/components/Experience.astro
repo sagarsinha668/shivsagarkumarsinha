@@ -1,0 +1,50 @@
+---
+import { experience, person } from '../data/content';
+---
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="wrap grid">
+    <div class="side">
+      <span class="label"><b>[05]</b> Experience</span>
+      <h2 class="h2" id="exp-title" data-split>Where I've <span class="soft">built.</span></h2>
+      <a href={person.resume} class="btn btn-line" target="_blank" rel="noopener" data-track="resume_download">Full résumé (PDF)</a>
+    </div>
+    <div class="timeline" data-timeline>
+      <span class="rail" aria-hidden="true"><span data-timeline-fill></span></span>
+      <ol>
+      {experience.map((e) => (
+        <li class="item" data-reveal>
+          <span class="when mono">{e.when}</span>
+          <h3>{e.role}</h3>
+          <p class="org">{e.org}</p>
+          <p class="text">{e.text}</p>
+          {e.points.length > 0 && <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>}
+        </li>
+      ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .side { position: sticky; top: 110px; display: grid; justify-items: start; gap: var(--s6); }
+  .side .h2 { margin-top: 0; }
+  .soft { color: var(--muted); }
+  .timeline { position: relative; padding-left: var(--s7); }
+  .rail { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
+  .rail span { position: absolute; inset: 0; background: var(--blue); transform: scaleY(0); transform-origin: top; }
+  .item { position: relative; padding-bottom: var(--s8); }
+  .item::before { content: ''; position: absolute; left: calc(-1 * var(--s7) + 2px); top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .item:first-of-type::before { background: var(--coral); border-color: var(--coral); }
+  .when { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .item h3 { font-size: var(--fs-h3); margin-top: var(--s3); letter-spacing: -0.035em; }
+  .org { color: var(--blue); font-weight: 500; margin-top: 4px; }
+  .text { color: var(--ink-2); margin-top: var(--s3); max-width: 52ch; }
+  .points { margin-top: var(--s3); display: grid; gap: 6px; color: var(--ink-2); font-size: var(--fs-small); }
+  .points li { padding-left: 18px; position: relative; }
+  .points li::before { content: '\2192'; position: absolute; left: 0; color: var(--muted); }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .side { position: relative; top: 0; }
+  }
+</style>

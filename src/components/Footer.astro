@@ -1,0 +1,32 @@
+---
+import { person, nav } from '../data/content';
+const gh = 'M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap foot">
+    <p class="sig" aria-hidden="true">shiv.sagar<span>_</span></p>
+    <nav aria-label="Footer" class="fnav mono">
+      {nav.map((n) => <a href={n.href} class="ulink">{n.label}</a>)}
+      <a href={person.resume} target="_blank" rel="noopener" class="ulink" data-track="resume_download">Résumé</a>
+      <a href={person.github} target="_blank" rel="noopener noreferrer" class="ulink" data-track="github_click"><svg viewBox="0 0 24 24" aria-hidden="true" class="gh"><path d={gh} fill="currentColor" /></svg>GitHub</a>
+    </nav>
+    <div class="legal mono">
+      <span>© {year} {person.name}</span>
+      <span>Built with Astro, GSAP, Lenis, WebGL &amp; three.js</span>
+      <span>New Delhi · <time data-clock>--:--</time> IST</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: var(--on-ink); padding-block: var(--s9) var(--s5); overflow: clip; }
+  .foot { display: grid; gap: var(--s7); }
+  .sig { font-family: var(--mono); font-size: clamp(3rem, 13vw, 13rem); letter-spacing: -0.07em; line-height: 0.85; font-weight: 500; }
+  .sig span { color: var(--coral); }
+  .fnav { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .fnav a { display: inline-flex; align-items: center; gap: 6px; }
+  .gh { width: 14px; height: 14px; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); padding-top: var(--s5); border-top: 1px solid rgb(244 243 239 / 0.14); font-size: 0.72rem; color: var(--on-ink-2); }
+
+</style>

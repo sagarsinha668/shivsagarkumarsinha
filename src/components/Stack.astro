@@ -1,0 +1,46 @@
+---
+import { stack } from '../data/content';
+// Lines of a pretty-printed JSON file, each tagged for syntax colour; typed in line by line (motion.ts)
+const lines: { html: string }[] = [{ html: '<span class="p">$</span> cat stack.json' }, { html: '{' }];
+stack.forEach((g, gi) => {
+  const items = g.items.map((s) => `<span class="s">"${s}"</span>`).join(', ');
+  lines.push({ html: `  <span class="k">"${g.key}"</span>: [${items}]${gi < stack.length - 1 ? ',' : ''}` });
+});
+lines.push({ html: '}' });
+---
+<section class="section band" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="label"><b>[06]</b> Stack</span>
+        <h2 class="h2" id="stack-title" data-split>Tools I ship <span class="soft">with.</span></h2>
+      </div>
+      <p class="aside">Picked per problem, not per trend. The ones I reach for first are at the start of each list.</p>
+    </div>
+
+    <div class="term" data-reveal>
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">~/shiv-sagar — stack.json</span></div>
+      <pre class="mono" data-type><code>{lines.map((l, i) => <span class="ln"><span class="no" aria-hidden="true">{String(i + 1).padStart(2, ' ')}</span><span set:html={l.html} /></span>)}<span class="cursor-blk" aria-hidden="true"></span></code></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+  .soft { color: var(--muted); }
+  .term { background: var(--ink); color: var(--on-ink); border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 80px -40px rgb(13 13 15 / 0.5); }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid rgb(244 243 239 / 0.1); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: rgb(244 243 239 / 0.18); }
+  .bar i:first-child { background: var(--coral); }
+  .bar span { margin-left: 10px; font-size: 0.75rem; color: var(--on-ink-2); }
+  pre { padding: clamp(18px, 3vw, 36px); font-size: clamp(0.78rem, 0.7rem + 0.35vw, 1rem); line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ln { display: block; padding-left: 3.2em; text-indent: -3.2em; }
+  .no { color: rgb(244 243 239 / 0.28); display: inline-block; width: 2.4em; text-indent: 0; margin-right: 0.8em; user-select: none; }
+  pre :global(.k) { color: #ff9a80; }
+  pre :global(.s) { color: #b9bcff; }
+  pre :global(.p) { color: #4ade80; }
+  .cursor-blk { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em; background: var(--coral); animation: blk 1s steps(2) infinite; margin-left: 3.2em; }
+  @keyframes blk { 50% { opacity: 0; } }
+  /* Typing reveal: each line wipes in left to right in character steps (motion.ts adds .on) */
+  .js [data-type] .ln { clip-path: inset(0 100% 0 0); }
+  .js [data-type].on .ln { clip-path: inset(0 0 0 0); transition: clip-path 0.55s steps(24); transition-delay: calc(var(--d, 0) * 1s); }
+</style>

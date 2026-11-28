@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import { person, nav } from '../data/content';
+import { asciiCols, asciiRows, asciiPortrait } from '../data/ascii';
+const lines = asciiPortrait.split('\n');
+const W = asciiCols * 6, LH = 10, H = asciiRows * LH;
+// Simple Icons paths (Lucide has no brand marks)
+const brand = {
+  wa: 'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z',
+  li: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
+  ig: 'M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z',
+  gh: 'M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z',
+};
+const ways = [
+  { label: 'WhatsApp', value: 'Message me · fastest', href: person.whatsapp, ext: true, track: 'whatsapp_click', svg: brand.wa, primary: true },
+  { label: 'Call', value: person.phone, href: person.phoneHref, ext: false, track: 'call_click', icon: 'Phone' },
+  { label: 'Email', value: person.email, href: `mailto:${person.email}`, ext: false, track: 'email_click', icon: 'Mail' },
+  { label: 'LinkedIn', value: `in/${person.handle}`, href: person.linkedin, ext: true, track: 'linkedin_click', svg: brand.li },
+  { label: 'Instagram', value: `@${person.handle}`, href: person.instagram, ext: true, track: 'instagram_click', svg: brand.ig },
+];
+---
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <span class="label"><b>[08]</b> Contact</span>
+      <h2 class="big" id="contact-title" data-split>Let's build something that <span class="hl">works.</span></h2>
+      <p class="lead">Hiring for a full-stack or frontend role? WhatsApp is the fastest way to reach me. No forms: tap, call or write.</p>
+
+      <ul class="ways">
+        {ways.map((w) => (
+          <li>
+            <a class:list={['way', { primary: w.primary }]} href={w.href} data-track={w.track} data-magnetic-row
+              {...(w.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <span class="ic">{w.svg ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.svg} fill="currentColor" /></svg> : <Icon name={w.icon!} />}</span>
+              <span class="k mono">{w.label}</span>
+              <span class="v">{w.value}</span>
+              <Icon name="ArrowUpRight" class="arr" />
+              {w.ext && <span class="sr-only">(opens in a new tab)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="copy-mail mono" data-copy={person.email}><Icon name="Copy" /><span>Copy email address</span></button>
+    </div>
+
+    <figure class="ascii-fig" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} class="ascii" focusable="false">
+        {lines.map((l, i) => <text x="0" y={(i + 1) * LH - 2} textLength={W} lengthAdjust="spacingAndGlyphs">{l}</text>)}
+      </svg>
+      <figcaption class="mono">fig.03 — me, as plain text</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .contact { padding-block: var(--section) var(--s9); border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 100px); align-items: end; }
+  .big { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: var(--s5); max-width: 11ch; }
+  .hl { color: var(--blue); }
+  .copy .lead { margin-top: var(--s6); }
+
+  .ways { margin-top: var(--s7); border-top: 1px solid var(--line-2); }
+  .way {
+    display: grid; grid-template-columns: 44px 110px 1fr 24px; align-items: center; gap: var(--s4);
+    padding: var(--s4) var(--s2); border-bottom: 1px solid var(--line); position: relative; isolation: isolate;
+    transition: color 0.35s, padding 0.5s var(--ease);
+  }
+  .way::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--ease); }
+  .way:hover { color: var(--paper); padding-inline: var(--s4); }
+  .way:hover::before { transform: none; }
+  .way.primary::before { background: #128c4a; }
+  .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); }
+  .primary .ic { background: #25d366; border-color: #25d366; color: #062a14; }
+  .ic svg, .ic :global(svg) { width: 19px; height: 19px; }
+  .k { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); transition: color 0.35s; }
+  .way:hover .k { color: var(--on-ink-2); }
+  .v { font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .way :global(.arr) { width: 20px; height: 20px; transition: transform 0.5s var(--ease); }
+  .way:hover :global(.arr) { transform: rotate(45deg); }
+  .copy-mail { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s4); font-size: 0.78rem; color: var(--muted); padding: 6px 0; }
+  .copy-mail :global(svg) { width: 14px; height: 14px; }
+  .copy-mail:hover { color: var(--ink); }
+
+  /* ~4,000 glyphs: let the browser skip laying them out until they are near the screen */
+  .ascii-fig { justify-self: end; width: 100%; max-width: 460px; content-visibility: auto; contain-intrinsic-size: auto 630px; }
+  .ascii { width: 100%; height: auto; font-family: var(--mono); font-size: 10px; white-space: pre; fill: var(--ink); user-select: none; }
+  .ascii text { white-space: pre; }
+  .ascii-fig figcaption { margin-top: var(--s3); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .ascii-fig { justify-self: center; max-width: 340px; order: -1; }
+    .way { grid-template-columns: 40px 1fr 20px; }
+    .k { grid-column: 2; grid-row: 1; }
+    .v { grid-column: 2; grid-row: 2; }
+    .way :global(.arr) { grid-column: 3; grid-row: 1 / span 2; }
+    .ic { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  }
+</style>

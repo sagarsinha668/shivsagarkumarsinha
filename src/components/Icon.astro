@@ -1,0 +1,14 @@
+---
+// Lucide icons inlined at build time. Only icons actually used end up in the HTML.
+import * as icons from 'lucide-static';
+
+interface Props { name: string; class?: string; label?: string }
+const { name, class: cls = '', label } = Astro.props;
+const raw = (icons as Record<string, string>)[name];
+if (!raw) throw new Error(`Unknown Lucide icon: ${name}`);
+const svg = raw
+  .replace(/\s(width|height)="24"/g, '')
+  .replace('stroke-width="2"', 'stroke-width="1.75"')
+  .replace('<svg', `<svg class="${cls}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}`);
+---
+<Fragment set:html={svg} />

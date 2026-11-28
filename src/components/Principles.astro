@@ -1,0 +1,46 @@
+---
+import { principles } from '../data/content';
+---
+<section class="section ink" id="principles" aria-labelledby="principles-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="label"><b>[04]</b> How I build</span>
+        <h2 class="h2" id="principles-title" data-split>The details I <span class="hl">sweat.</span></h2>
+      </div>
+      <p class="aside">Small businesses can't afford a wrong invoice or a leaked record. Four rules in every system I ship.</p>
+    </div>
+    <ol class="rules">
+      {principles.map((p, i) => (
+        <li class="rule" data-reveal>
+          <span class="n mono">0{i + 1}</span>
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+          <code class="mono" data-scramble-in>{p.code}</code>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ink { background: var(--ink); color: var(--on-ink); }
+  .ink .label, .ink .aside { color: var(--on-ink-2); }
+  .hl { color: var(--coral); }
+  .ink .label :global(b) { color: var(--coral); } /* full coral is 6:1 on ink */
+  .rules { border-top: 1px solid rgb(244 243 239 / 0.16); }
+  .rule {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center;
+    padding-block: clamp(24px, 3.2vw, 40px); border-bottom: 1px solid rgb(244 243 239 / 0.16);
+  }
+  .n { color: var(--coral); font-size: var(--fs-label); }
+  h3 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); letter-spacing: -0.045em; }
+  .rule p { color: var(--on-ink-2); margin-top: 8px; font-size: var(--fs-small); }
+  code { justify-self: end; font-size: clamp(0.78rem, 0.7rem + 0.3vw, 0.95rem); color: #b9bcff; background: rgb(244 243 239 / 0.06); border: 1px solid rgb(244 243 239 / 0.12); padding: 10px 14px; border-radius: 8px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 860px) {
+    .rule { grid-template-columns: 40px 1fr; }
+    code { grid-column: 2; justify-self: start; white-space: normal; }
+  }
+</style>

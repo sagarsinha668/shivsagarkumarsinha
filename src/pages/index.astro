@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Clients from '../components/Clients.astro';
+import Principles from '../components/Principles.astro';
+import Experience from '../components/Experience.astro';
+import Stack from '../components/Stack.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import { faq, seo } from '../data/content';
+import face from '../assets/me/face.webp';
+// Same options as the <Image> in Hero.astro, so the preload hits the exact same files (LCP image)
+const faceImg = await getImage({ src: face, widths: [400, 520, 660, 880] });
+const faceSizes = '(max-width: 960px) 78vw, 34vw';
+
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={seo.title} description={seo.description} pageType="ProfilePage" graph={[faqLd]}>
+  <link slot="head" rel="preload" as="image" imagesrcset={faceImg.srcSet.attribute} imagesizes={faceSizes} fetchpriority="high" />
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Work />
+    <About />
+    <Clients />
+    <Principles />
+    <Experience />
+    <Stack />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,218 @@
+---
+// One static, indexable case study per engineering story: /projects/<slug>/
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { caseStudies, person } from '../../data/content';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const site = Astro.site!.href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const related = caseStudies.filter((x) => x.slug !== c.slug);
+const i = caseStudies.indexOf(c);
+const next = caseStudies[(i + 1) % caseStudies.length];
+
+const graph = [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${url}#project`,
+    name: c.title,
+    headline: c.title,
+    description: c.seoDescription,
+    url,
+    creator: { '@id': `${site}#person` },
+    author: { '@id': `${site}#person` },
+    keywords: c.keywords.join(', '),
+    about: c.industry,
+    ...(c.url ? { sameAs: c.url } : {}),
+    isPartOf: { '@id': `${site}#website` },
+    inLanguage: 'en-IN',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site}#work` },
+      { '@type': 'ListItem', position: 3, name: c.name, item: url },
+    ],
+  },
+];
+---
+<Base title={c.seoTitle} description={c.seoDescription} graph={graph}>
+  <Nav />
+  <main id="main" class="cs">
+    <header class="wrap intro">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol><li><a href="/" class="ulink">Home</a></li><li><a href="/#work" class="ulink">Projects</a></li><li aria-current="page">{c.name}</li></ol>
+      </nav>
+      <span class="label"><b>[{c.index}]</b> Case study · {c.kind}</span>
+      <h1 data-split>{c.title}</h1>
+      <p class="lead">{c.summary}</p>
+
+      <dl class="meta">
+        <div><dt>Role</dt><dd>{c.role}</dd></div>
+        <div><dt>Industry</dt><dd>{c.industry}</dd></div>
+        <div><dt>Stack</dt><dd>{c.stack.join(', ')}</dd></div>
+        <div><dt>Live</dt><dd>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" class="ulink blue" data-track="live_project_click">Open the live demo ↗<span class="sr-only"> (new tab)</span></a> : 'Private client system'}</dd></div>
+      </dl>
+    </header>
+
+    {c.image && (
+      <figure class="wrap shot" data-reveal>
+        <Image src={c.image} alt={c.imageAlt ?? `${c.name} screenshot`} widths={[640, 1024, 1440]} sizes="(max-width: 1360px) 92vw, 1260px" loading="eager" fetchpriority="high" />
+        <figcaption class="mono">{c.imageAlt}</figcaption>
+      </figure>
+    )}
+
+    <div class="wrap body">
+      <section aria-labelledby="problem">
+        <h2 id="problem"><span class="mono">01</span>The problem</h2>
+        <div><p class="big">{c.problem}</p></div>
+      </section>
+
+      <section aria-labelledby="goals">
+        <h2 id="goals"><span class="mono">02</span>What it had to do</h2>
+        <ul class="ticks">{c.objectives.map((o) => <li><Icon name="Check" />{o}</li>)}</ul>
+      </section>
+
+      <section aria-labelledby="built">
+        <h2 id="built"><span class="mono">03</span>What I built</h2>
+        <div>
+          <p>{c.built}</p>
+          {c.flow && (
+            <ol class="flow mono" aria-label="User flow">{c.flow.map((s, k) => <li><span>{String(k + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="arch">
+        <h2 id="arch"><span class="mono">04</span>Architecture</h2>
+        <ol class="layers">
+          {c.architecture.map((a) => (
+            <li data-reveal><span class="mono k">{a.layer}</span><b>{a.tech}</b><span class="n">{a.note}</span></li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="decisions">
+        <h2 id="decisions"><span class="mono">05</span>Engineering decisions</h2>
+        <ol class="decisions">
+          {c.decisions.map((d, k) => (
+            <li data-reveal>
+              <h3><span class="mono">{String(k + 1).padStart(2, '0')}</span>{d.title}</h3>
+              <dl>
+                <div><dt class="mono">Challenge</dt><dd>{d.challenge}</dd></div>
+                <div><dt class="mono">Decision</dt><dd>{d.decision}</dd></div>
+                <div><dt class="mono">Why</dt><dd>{d.why}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="security">
+        <h2 id="security"><span class="mono">06</span>Security</h2>
+        <ul class="chips">{c.security.map((s) => <li class="chip">{s}</li>)}</ul>
+      </section>
+
+      <section aria-labelledby="outcome">
+        <h2 id="outcome"><span class="mono">07</span>Outcome</h2>
+        <ul class="ticks">{c.outcome.map((o) => <li><Icon name="ArrowRight" />{o}</li>)}</ul>
+      </section>
+    </div>
+
+    <aside class="wrap related" aria-labelledby="related">
+      <h2 id="related" class="label"><b>[+]</b> Related case studies</h2>
+      <ul>
+        {related.map((r) => (
+          <li><a href={`/projects/${r.slug}/`} class="rel"><span class="mono">{r.index}</span><b>{r.name}</b><span class="k">{r.kind}</span><Icon name="ArrowRight" /></a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <section class="wrap cta" aria-labelledby="cta">
+      <h2 id="cta">Want this kind of engineering on your team?</h2>
+      <div class="btns">
+        <a href={person.whatsapp} class="btn btn-ink" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp me <Icon name="ArrowUpRight" /></a>
+        <a href={`/projects/${next.slug}/`} class="btn btn-line">Next: {next.name} <Icon name="ArrowRight" /></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .cs { padding-top: 120px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: var(--s7); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--line-2); }
+  .crumbs [aria-current] { color: var(--ink); }
+  h1 { font-size: clamp(2.8rem, 7vw, 7rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: var(--s5); max-width: 16ch; }
+  .intro .lead { margin-top: var(--s6); max-width: 46ch; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--s8); border-top: 1px solid var(--line-2); }
+  .meta div { padding: var(--s4) var(--s4) var(--s4) 0; }
+  .meta div + div { padding-left: var(--s4); border-left: 1px solid var(--line); }
+  .meta dt { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .meta dd { margin-top: 6px; font-size: var(--fs-small); color: var(--ink-2); }
+  .blue { color: var(--blue); font-weight: 500; }
+
+  .shot { margin-top: var(--s8); }
+  .shot :global(img) { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line-2); }
+  .shot figcaption { margin-top: var(--s3); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .body { margin-top: var(--section); display: grid; gap: clamp(64px, 9vw, 120px); }
+  .body > section { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s6); align-items: start; }
+  .body h2 { font-size: var(--fs-h3); letter-spacing: -0.035em; display: flex; gap: 14px; align-items: baseline; position: sticky; top: 100px; }
+  .body h2 .mono { font-size: var(--fs-label); color: var(--coral-ink); letter-spacing: 0; font-weight: 500; }
+  .body p { color: var(--ink-2); max-width: 60ch; }
+  .big { font-size: clamp(1.3rem, 1rem + 1vw, 2rem) !important; color: var(--ink) !important; line-height: 1.3; letter-spacing: -0.025em; font-weight: 500; }
+  .ticks { display: grid; gap: var(--s3); }
+  .ticks li { display: flex; gap: 12px; font-size: 1.05rem; padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+  .ticks :global(svg) { width: 18px; height: 18px; flex-shrink: 0; margin-top: 4px; color: var(--blue); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s5); font-size: 0.78rem; }
+  .flow li { display: inline-flex; gap: 8px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); }
+  .flow span { color: var(--coral-ink); }
+  .layers { display: grid; gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+  .layers li { display: grid; grid-template-columns: 110px 1fr; gap: 4px var(--s5); background: var(--card); padding: var(--s5); }
+  .layers .k { grid-row: span 2; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 4px; }
+  .layers b { font-weight: 600; letter-spacing: -0.02em; }
+  .layers .n { color: var(--ink-2); font-size: var(--fs-small); }
+  .decisions { display: grid; gap: var(--s5); }
+  .decisions li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); }
+  .decisions h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); letter-spacing: -0.04em; display: flex; gap: 12px; align-items: baseline; }
+  .decisions h3 .mono { font-size: var(--fs-label); color: var(--coral-ink); letter-spacing: 0; font-weight: 500; }
+  .decisions dl { display: grid; gap: var(--s4); margin-top: var(--s5); }
+  .decisions dl div { display: grid; grid-template-columns: 110px 1fr; gap: var(--s4); }
+  .decisions dt { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 3px; }
+  .decisions dd { color: var(--ink-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .chip { height: 34px; font-size: 0.8rem; }
+
+  .related { margin-top: var(--section); }
+  .related ul { margin-top: var(--s5); border-top: 1px solid var(--line-2); }
+  .rel { display: grid; grid-template-columns: 48px 1fr auto 24px; gap: var(--s4); align-items: center; padding-block: var(--s5); border-bottom: 1px solid var(--line); transition: color 0.3s, padding 0.5s var(--ease); }
+  .rel:hover { color: var(--blue); padding-inline: var(--s3); }
+  .rel b { font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 500; letter-spacing: -0.035em; }
+  .rel .mono { font-size: var(--fs-label); color: var(--coral-ink); }
+  .rel .k { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); text-transform: uppercase; }
+  .rel :global(svg) { width: 18px; height: 18px; }
+  .cta { padding-block: var(--section); }
+  .cta h2 { font-size: var(--fs-h2); max-width: 16ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+  @media (max-width: 860px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .meta div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .body > section { grid-template-columns: 1fr; }
+    .body h2 { position: static; }
+    .decisions dl div, .layers li { grid-template-columns: 1fr; }
+    .layers .k { grid-row: auto; }
+    .rel { grid-template-columns: 36px 1fr 20px; }
+    .rel .k { display: none; }
+  }
+</style>

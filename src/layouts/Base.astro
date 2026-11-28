@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+import { Font, getImage } from 'astro:assets';
+import { person, seo } from '../data/content';
+import photo from '../assets/me/smile.webp';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page (FAQPage, CreativeWork, BreadcrumbList...) */
+  graph?: Record<string, unknown>[];
+  /** schema.org type of the page itself */
+  pageType?: 'ProfilePage' | 'WebPage';
+  noindex?: boolean;
+}
+const { title, description, graph = [], pageType = 'WebPage', noindex = false } = Astro.props;
+
+const site = Astro.site!.href; // trailing slash
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: photo, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
+const avatar = await getImage({ src: photo, width: 800, height: 800, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
+const ogUrl = new URL(og.src, Astro.site).href;
+
+const ids = { person: `${site}#person`, website: `${site}#website`, page: `${canonical}#webpage` };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': ids.person,
+      name: person.name,
+      alternateName: [person.short, 'Sagar Sinha'],
+      url: site,
+      image: new URL(avatar.src, Astro.site).href,
+      jobTitle: person.role,
+      description: person.summary,
+      email: `mailto:${person.email}`,
+      telephone: '+918800592035',
+      address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressRegion: 'Delhi', addressCountry: 'IN' },
+      worksFor: { '@type': 'Organization', name: 'Tests & Funnels', url: 'https://testsandfunnels.com/' },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'University School of Automation and Robotics, Guru Gobind Singh Indraprastha University' },
+        { '@type': 'EducationalOrganization', name: 'G.B. Pant Institute of Technology' },
+      ],
+      sameAs: [person.linkedin, person.github, person.instagram],
+      knowsAbout: seo.knowsAbout,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': ids.website,
+      url: site,
+      name: `${person.short} | ${person.role}`,
+      description: seo.description,
+      publisher: { '@id': ids.person },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': pageType,
+      '@id': ids.page,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { '@id': ids.website },
+      about: { '@id': ids.person },
+      ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': ids.person } } : {}),
+      primaryImageOfPage: ogUrl,
+      inLanguage: 'en-IN',
+    },
+    ...graph,
+  ],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={person.name} />
+    <meta name="theme-color" content="#f4f3ef" />
+    <meta name="google-site-verification" content="3h1inr3zoDEEIE0qS7i38rD6DpqYWGFOJLQ_zt6hGio" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text profile for AI assistants" />
+
+    <meta property="og:type" content={pageType === 'ProfilePage' ? 'profile' : 'article'} />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${person.name}, ${person.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <slot name="head" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+
+    <script is:inline>
+      // Gates pre-animation states. Removed again if the motion bundle never runs, so content is never stuck hidden.
+      document.documentElement.classList.add('js');
+      addEventListener('load', function () { setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 3000); });
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Google Tag Manager (GA4, Clarity): loads on first interaction or after 8 s, never during page load -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      (function () {
+        var done = false, ev = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'];
+        function gtm() {
+          if (done) return; done = true;
+          ev.forEach(function (t) { removeEventListener(t, gtm); });
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7TQ2JSH');
+        }
+        ev.forEach(function (t) { addEventListener(t, gtm, { passive: true, once: true }); });
+        addEventListener('load', function () { setTimeout(gtm, 8000); });
+      })();
+      // One delegated listener: <a data-track="resume_download"> pushes a GA event through GTM
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-track]');
+        if (a) window.dataLayer.push({ event: a.getAttribute('data-track'), link_url: a.href || '' });
+      });
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <div class="guides" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span></div></div>
+    <div class="cursor" aria-hidden="true"><span></span></div>
+    <slot />
+    <script>
+      // Animation bundle loads after the page's load event: first paint and the LCP image never wait on it
+      const go = () => import('../scripts/motion');
+      if (document.readyState === 'complete') go();
+      else addEventListener('load', go, { once: true });
+    </script>
+    <style is:global>
+      .cursor { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; display: none; }
+      .cursor span {
+        position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink);
+        display: grid; place-items: center; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: transparent; white-space: nowrap;
+        transition: width 0.4s var(--ease), height 0.4s var(--ease), margin 0.4s var(--ease), background-color 0.3s;
+      }
+      .cursor.is-link span { width: 36px; height: 36px; margin: -18px 0 0 -18px; background: rgb(41 52 255 / 0.14); }
+      .cursor.is-label span { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--blue); color: #fff; }
+      @media (pointer: fine) and (prefers-reduced-motion: no-preference) { .cursor { display: block; } }
+    </style>
+  </body>
+</html>
