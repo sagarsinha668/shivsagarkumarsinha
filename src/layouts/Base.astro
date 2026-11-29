@@ -95,7 +95,7 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${person.name}, ${person.role}`} />
+    <meta property="og:image:alt" content={person.brand} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -103,7 +103,7 @@ const jsonLd = {
 
     <slot name="head" />
     <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-mono" />
+    <Font cssVariable="--font-mono" preload />
 
     <script is:inline>
       // Gates pre-animation states. Removed again if the motion bundle never runs, so content is never stuck hidden.

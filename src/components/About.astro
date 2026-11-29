@@ -1,20 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../assets/me/profile.webp';
-import { about, stats } from '../data/content';
+import Icon from './Icon.astro';
+import aboutme from '../assets/me/aboutme.png';
+import { about, stats, person } from '../data/content';
+const words = about.heading.split(' ');
+const lastWord = words.pop();
 ---
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="wrap grid">
     <div class="photo-col">
-      <figure class="photo" data-ash>
-        <Image src={profile} alt="Shiv Sagar Kumar Sinha in a coral shirt, smiling and looking to the side" widths={[360, 480, 600, 760]} sizes="(max-width: 860px) 86vw, 38vw" loading="lazy" />
-        <figcaption class="mono cap" aria-hidden="true"><span>fig.02</span><span>text → photo → dust</span></figcaption>
+      <figure class="photo-fig">
+        <div class="photo" data-ash>
+          <Image src={aboutme} alt={`${person.brand}, planning a MERN stack project: tech stack, design, architecture and deployment`} widths={[360, 480, 600, 760]} sizes="(max-width: 860px) 86vw, 38vw" loading="lazy" />
+        </div>
+        <figcaption class="mono cap" aria-hidden="true"><span>fig.02</span><span class="seq">text <Icon name="ArrowRight" /> photo <Icon name="ArrowRight" /> dust</span></figcaption>
       </figure>
     </div>
 
     <div class="copy">
       <span class="label"><b>[01]</b> About</span>
-      <h2 class="h2" id="about-title" data-split>{about.heading}</h2>
+      <h2 class="h2" id="about-title" data-split>{words.join(' ')} <span class="hl">{lastWord}</span></h2>
       <div class="story">
         {about.story.map((p) => <p data-words>{p}</p>)}
       </div>
@@ -29,13 +34,15 @@ import { about, stats } from '../data/content';
 
 <style>
   .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
-  /* Photo sticks while you read; it turns to dust as the section ends (ash.ts) */
+  /* Photo sticks while you read and turns to dust as the story scrolls past (ash.ts) */
   .photo-col { position: sticky; top: 110px; }
-  .photo { position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius); background: var(--paper-2); }
+  .photo { position: relative; aspect-ratio: 1122 / 1402; border-radius: var(--radius); background: var(--paper-2); }
   .photo :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: opacity 0.3s; }
   .photo :global(.ash) { position: absolute; left: -25%; top: -45%; width: 150%; height: 160%; max-width: none; pointer-events: none; }
   .photo:global(.ash-on) { background: none; }
   .photo:global(.ash-on) :global(img) { opacity: 0; }
+  .seq { display: inline-flex; align-items: center; gap: 6px; }
+  .seq :global(svg) { width: 12px; height: 12px; }
   .cap { display: flex; justify-content: space-between; margin-top: var(--s3); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
   .story { margin-top: var(--s7); display: grid; gap: var(--s5); max-width: 34ch; }

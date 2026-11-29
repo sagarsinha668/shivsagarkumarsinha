@@ -87,15 +87,13 @@ $$('[data-copy]').forEach((btn) =>
    The rest frame is painted at once (it is the LCP image). The other 23 frames load on the first sign of
    a real visitor (pointer, touch, scroll, key), so page load stays light. The canvas starts on the same
    rest frame, so the swap is invisible; if loading fails the still image simply stays. */
+const intents = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'];
+const onIntent = (fn: () => void) => {
+  const go = () => { intents.forEach((t) => removeEventListener(t, go)); fn(); };
+  intents.forEach((t) => addEventListener(t, go, { passive: true, once: true }));
+};
 const avatarFig = $('[data-avatar]');
-if (avatarFig) {
-  const intents = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'];
-  const start = () => {
-    intents.forEach((t) => removeEventListener(t, start));
-    initAvatar(avatarFig, reduce).catch(() => {});
-  };
-  intents.forEach((t) => addEventListener(t, start, { passive: true, once: true }));
-}
+if (avatarFig) onIntent(() => initAvatar(avatarFig, reduce).catch(() => {}));
 
 /* ---------- Scroll choreography ----------
    Set up as a queue of small tasks that yield to the browser between steps, so no single task blocks
@@ -151,6 +149,57 @@ if (!reduce) {
       };
       deck.addEventListener('focusin', onFocus);
       return () => deck.removeEventListener('focusin', onFocus);
+    });
+  });
+
+  // Work: CRM case studies as a pinned deck on phones, tablets and desktops. Each card slides up over the last,
+  // which shrinks back into the deck. Created right after the Process pin so later triggers see both spacers.
+  const crm = $('[data-stack-stage]');
+  const crmList = $('[data-stack]');
+  const crmCards = $$('[data-stack] > li');
+  if (crm && crmList && crmCards.length > 1) tasks.push(() => {
+    const n = crmCards.length;
+    gsap.matchMedia().add('(min-height: 480px)', () => { // landscape phones keep the plain list
+      crm.classList.add('stacking'); // CSS: one viewport tall, cards share one grid cell
+      let fit = 1, step = 22;
+      // Scale the deck so it always fits the window, centred below the nav
+      const size = () => {
+        step = innerWidth < 640 ? 12 : 22;
+        crm.style.setProperty('--step', `${step}px`);
+        crm.style.setProperty('--fit', '1');
+        const h = crmList.offsetHeight, top = innerWidth < 640 ? 64 : 76;
+        fit = Math.min(1, (innerHeight - top - 16) / h);
+        crm.style.setProperty('--fit', String(fit));
+        crm.style.setProperty('--pad', `${Math.max(top, (innerHeight - h * fit) / 2)}px`);
+      };
+      size();
+      ScrollTrigger.addEventListener('refreshInit', size);
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.out', duration: 1 },
+        scrollTrigger: { trigger: crm, start: 'top top', end: () => `+=${(n - 1) * innerHeight * 0.8}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
+      });
+      crmCards.forEach((c, i) => {
+        if (i === 0) return;
+        // Card coordinates are scaled by --fit, so divide to start fully below the window
+        tl.fromTo(c, { y: () => innerHeight / fit }, { y: () => i * step }, i - 1)
+          .to(crmCards.slice(0, i), { scale: (j: number) => 1 - (i - j) * 0.04, transformOrigin: '50% 0%' }, i - 1);
+      });
+      // Keyboard: tabbing into a card that hasn't arrived jumps to the point where it lands
+      const onFocus = (e: FocusEvent) => {
+        const i = crmCards.findIndex((c) => c.contains(e.target as Node));
+        const st = tl.scrollTrigger;
+        if (i < 0 || !st) return;
+        const y = st.start + ((st.end - st.start) * i) / (n - 1);
+        if (lenis) lenis.scrollTo(y, { immediate: true });
+        else scrollTo(0, y);
+      };
+      crm.addEventListener('focusin', onFocus);
+      return () => {
+        ScrollTrigger.removeEventListener('refreshInit', size);
+        crm.removeEventListener('focusin', onFocus);
+        crm.classList.remove('stacking');
+        ['--step', '--fit', '--pad'].forEach((v) => crm.style.removeProperty(v));
+      };
     });
   });
 
@@ -220,12 +269,18 @@ if (!reduce) {
 } else {
   $$('[data-type]').forEach((p) => p.classList.add('on'));
 }
-(async () => {
+const runQueue = async () => {
   for (const t of tasks) { t(); await yieldNow(); }
   if (tasks.length) ScrollTrigger.refresh();
-})();
+};
+// Home: everything the queue animates sits below the hero (whose intro is CSS), so set it up on the first sign
+// of a real visitor; its layout work then stays out of page load. Case studies animate their h1, so start at once.
+if ($('[data-hero-line]')) onIntent(runQueue);
+else runQueue();
 
-/* ---------- About photo: glyphs -> photo -> ASCII dust (three.js, fetched only when near) ---------- */
+/* ---------- About photo: glyphs -> photo -> ASCII dust (three.js) ----------
+   Fetched only after a real visitor shows intent AND the photo is near. On phones About sits right under the
+   hero, so without the intent gate WebGL set-up would land in page load (seconds of blocking on slow GPUs). */
 const ashFrame = $('[data-ash]');
 if (ashFrame && !reduce) {
   const io = new IntersectionObserver(([e]) => {
@@ -233,11 +288,20 @@ if (ashFrame && !reduce) {
     io.disconnect();
     import('./ash').then((m) => m.initAsh(ashFrame, $('#about')!));
   }, { rootMargin: '600px' });
-  io.observe(ashFrame);
+  onIntent(() => io.observe(ashFrame));
 }
 
 /* ---------- Pointer micro-interactions (mouse only) ---------- */
 if (fine && !reduce) {
+  // Contact: the colour lens follows the cursor over the text portrait
+  $$('[data-lens] .art').forEach((art) =>
+    art.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      art.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      art.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }),
+  );
+
   // Nav: labels decode on hover
   $$('[data-scramble]').forEach((a) => {
     const t = $('[data-scramble-text]', a);

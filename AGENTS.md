@@ -28,8 +28,12 @@ npm run preview
 3. **Content lives in `src/data/content.ts`.** Components never hard-code copy. Add a case study by adding
    an object to `caseStudies`; its page, sitemap entry, llms.txt line and JSON-LD are generated.
 4. **Never invent metrics, testimonials or claims.** Facts come from the resume PDF and `Readme.md` only.
+   Tagline: "Vision to reality" (`person.tagline`).
+4b. **Every `<img>` alt contains `person.brand`** ("Shiv Sagar Kumar Sinha, full stack MERN developer"): photos lead
+   with it, project screenshots end with "built by …". No empty alts.
 5. **Colours, fonts, spacing only from tokens** in `src/styles/global.css`. Accent is
    `--red` (#c7001f, the only accent; no blue) and `--grad`; `--red-2` for red on ink.
+   One owner exception: `--cyan-soft` (light #20d5fe) as the Namo Laundry card background in Work.
 6. **Light theme only** (owner decision, Nov 2026).
 7. **Accessibility:** semantic HTML, one `<h1>` per page, alt text, visible focus, keyboard reachable,
    `prefers-reduced-motion` respected. SplitText must use `aria: 'none'`.
@@ -47,7 +51,7 @@ npm run preview
 
 ```
 src/
-  data/content.ts        all copy: person, seo, caseStudies, featured, liveSites, experience, stack, faq
+  data/content.ts        all copy: person, seo, caseStudies, projectGroups (3 groups, 3-6 each; `stacked` = sticky case-study cards), process, experience, stack, faq
   data/ascii.ts          generated text portrait (Contact)
   styles/global.css      design tokens, base styles, utilities
   scripts/motion.ts      Lenis + GSAP choreography + micro-interactions (attribute driven)
@@ -63,7 +67,8 @@ src/
   pages/llms.txt.ts      plain-text profile for AI assistants, generated from content
 scripts/                 one-off asset generators (install their tools temporarily, delete afterwards)
   avatar_frames.py       two avatar keyframes -> src/assets/avatar/f00..f23.webp (OpenCV, see header)
-  ascii.mjs              standing.webp -> src/data/ascii.ts (`npm i --no-save @huggingface/transformers`)
+  ascii.mjs              Letsbuild.png (transparent cutout) -> src/data/ascii.ts, Contact text-art with colour lens
+  shots.mjs              full-page screenshots of the live sites (installed Chrome, DevTools protocol) -> src/assets/showcase/*.webp
 public/                  favicon, resume PDF, robots.txt
 _old-site-backup/        previous version of src/, safe to delete
 ```

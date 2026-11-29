@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { person, nav } from '../data/content';
+import letsbuild from '../assets/me/Letsbuild.png';
 import { asciiCols, asciiRows, asciiPortrait } from '../data/ascii';
 const lines = asciiPortrait.split('\n');
 const W = asciiCols * 6, LH = 10, H = asciiRows * LH;
@@ -22,7 +24,7 @@ const ways = [
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap grid">
     <div class="copy">
-      <span class="label"><b>[09]</b> Contact</span>
+      <span class="label"><b>[08]</b> Contact</span>
       <h2 class="big" id="contact-title" data-split>Let's build something that <span class="hl">works.</span></h2>
       <p class="lead">Hiring for a full-stack or frontend role? WhatsApp is the fastest way to reach me. No forms: tap, call or write.</p>
 
@@ -43,11 +45,15 @@ const ways = [
       <button type="button" class="copy-mail mono" data-copy={person.email}><Icon name="Copy" /><span>Copy email address</span></button>
     </div>
 
-    <figure class="ascii-fig" aria-hidden="true">
-      <svg viewBox={`0 0 ${W} ${H}`} class="ascii" focusable="false">
-        {lines.map((l, i) => <text x="0" y={(i + 1) * LH - 2} textLength={W} lengthAdjust="spacingAndGlyphs">{l}</text>)}
-      </svg>
-      <figcaption class="mono">fig.03 — me, as plain text</figcaption>
+    <!-- Text portrait; a soft lens under the cursor shows the real photo (motion.ts sets --mx/--my) -->
+    <figure class="ascii-fig" data-lens>
+      <div class="art">
+        <svg viewBox={`0 0 ${W} ${H}`} class="ascii" focusable="false" aria-hidden="true">
+          {lines.map((l, i) => <text x="0" y={(i + 1) * LH - 2} textLength={W} lengthAdjust="spacingAndGlyphs">{l}</text>)}
+        </svg>
+        <Image src={letsbuild} alt={`${person.brand}, in a pink shirt, ready to build`} class="real" widths={[340, 460, 680, 920]} sizes="(max-width: 960px) 340px, 460px" loading="lazy" />
+      </div>
+      <figcaption class="mono">fig.03 — hover to see the real me</figcaption>
     </figure>
   </div>
 </section>
@@ -56,7 +62,6 @@ const ways = [
   .contact { border-top: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 100px); align-items: end; }
   .big { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: var(--s5); max-width: 11ch; }
-  .hl { color: var(--red); }
   .copy .lead { margin-top: var(--s6); }
 
   .ways { margin-top: var(--s7); border-top: 1px solid var(--line-2); }
@@ -83,7 +88,19 @@ const ways = [
 
   /* ~4,000 glyphs: let the browser skip laying them out until they are near the screen */
   .ascii-fig { justify-self: end; width: 100%; max-width: 460px; content-visibility: auto; contain-intrinsic-size: auto 630px; }
-  .ascii { width: 100%; height: auto; font-family: var(--mono); font-size: 10px; white-space: pre; fill: var(--ink); user-select: none; }
+  .ascii { width: 100%; height: auto; font-family: var(--mono); font-size: 10px; white-space: pre; fill: var(--ink); user-select: none; transition: opacity 0.5s var(--ease); }
+  /* Colour lens: radius animates (registered property), position follows the cursor */
+  @property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .art { position: relative; --mx: 50%; --my: 35%; --lens: 0px; transition: --lens 0.6s var(--ease); cursor: crosshair; }
+  .art :global(.real) {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 62%, transparent 100%);
+    mask-image: radial-gradient(circle var(--lens) at var(--mx) var(--my), #000 62%, transparent 100%);
+  }
+  .ascii-fig:hover .art { --lens: 150px; }
+  .ascii-fig:hover .ascii { opacity: 0.55; }
+  /* Touch: press and hold shows the whole photo */
+  @media (hover: none) { .ascii-fig:active .art { --lens: 900px; } }
   .ascii text { white-space: pre; }
   .ascii-fig figcaption { margin-top: var(--s3); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 

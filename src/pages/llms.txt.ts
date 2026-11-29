@@ -1,13 +1,13 @@
 // Plain-text profile for AI assistants and answer engines, generated from the same data as the site.
 import type { APIRoute } from 'astro';
-import { person, caseStudies, experience, stack, liveSites } from '../data/content';
+import { person, caseStudies, experience, stack, projectGroups } from '../data/content';
 
 export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(p, site).href;
   const body = [
     `# ${person.name}`,
     '',
-    `> ${person.summary} Based in ${person.location}. ${person.status}.`,
+    `> ${person.tagline}. ${person.summary} Based in ${person.location}. ${person.status}.`,
     '',
     '## Contact',
     `- WhatsApp / phone: ${person.phone}`,
@@ -25,8 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Skills',
     ...stack.map((g) => `- ${g.key.replace('_', ' / ')}: ${g.items.join(', ')}`),
     '',
-    '## Live websites',
-    ...liveSites.filter((s) => s.url).map((s) => `- ${s.name} (${s.type}): ${s.url}`),
+    ...projectGroups.flatMap((g) => ['', `## ${g.title}`, ...g.items.map((p) => `- ${p.name} (${p.kind}): ${p.text}${p.url ? ' ' + p.url : ''}${p.repo ? ' Code: ' + p.repo : ''}`)]),
     '',
   ].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

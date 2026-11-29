@@ -5,8 +5,8 @@ import { experience, person } from '../data/content';
 <section class="section" id="experience" aria-labelledby="exp-title">
   <div class="wrap grid">
     <div class="side">
-      <span class="label"><b>[06]</b> Experience</span>
-      <h2 class="h2" id="exp-title" data-split>Where I've <span class="soft">built.</span></h2>
+      <span class="label"><b>[05]</b> Experience</span>
+      <h2 class="h2" id="exp-title" data-split>Where I've <span class="hl">built.</span></h2>
       <a href={person.resume} class="btn btn-ink btn-mono" target="_blank" rel="noopener" data-track="resume_download"><Icon name="Download" />Download resume (PDF)</a>
     </div>
     <div class="timeline" data-timeline>
@@ -30,7 +30,6 @@ import { experience, person } from '../data/content';
   .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
   .side { position: sticky; top: 110px; display: grid; justify-items: start; gap: var(--s6); }
   .side .h2 { margin-top: 0; }
-  .soft { color: var(--muted); }
   .timeline { position: relative; padding-left: var(--s7); }
   .rail { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
   .rail span { position: absolute; inset: 0; background: var(--red); transform: scaleY(0); transform-origin: top; }

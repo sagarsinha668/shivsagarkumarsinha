@@ -4,22 +4,18 @@
 import hospital from '../assets/work/hospitalmanagemnetsystem.png';
 import laundrify from '../assets/work/Laundrify.png';
 import suitup from '../assets/work/suitup.png';
-import annanya from '../assets/work/annayayoga.png';
-import progressplus from '../assets/work/progressplus.png';
-import manufyn from '../assets/work/manufyn.webp';
-import ayurvishwa from '../assets/work/ayurvishwa.webp';
-import pts from '../assets/work/pts.png';
-import whispering from '../assets/work/whispering.png';
-import planmyestate from '../assets/work/planmyestate.webp';
-import athaayoga from '../assets/work/athaayoga.webp';
-import alirastays from '../assets/work/alirastays.webp';
-import prasar from '../assets/work/prasar.webp';
-import sparclights from '../assets/work/sparclights.webp';
 import shotTf from '../assets/showcase/testsandfunnels.webp';
 import shotFigured from '../assets/showcase/figured.webp';
 import shotAnnanya from '../assets/showcase/annanyayoga.webp';
 import shotGrit from '../assets/showcase/gritforce8.webp';
-import yab from '../assets/work/yab.png';
+import shotJavitri from '../assets/showcase/javitri.webp';
+import shotStickler from '../assets/showcase/stickler.webp';
+import shotPts from '../assets/showcase/pts.webp';
+import shotProgress from '../assets/showcase/progressplus.webp';
+import shotManufyn from '../assets/showcase/manufyn.webp';
+import shotAyur from '../assets/showcase/ayurvishwa.webp';
+import shotAyurShop from '../assets/showcase/ayurvishwa-shop.webp';
+import shotSparc from '../assets/showcase/sparclights.webp';
 
 export const person = {
   name: 'Shiv Sagar Kumar Sinha',
@@ -39,6 +35,8 @@ export const person = {
   summary:
     'Full-stack software developer with ~2 years of experience building business applications, ERP/CRM/POS systems, e-commerce platforms and AI-powered tools with React, TypeScript, Node.js, MongoDB and PostgreSQL.',
   status: 'Open to full-time roles · 7-day notice',
+  tagline: 'Vision to reality',
+  brand: 'Shiv Sagar Kumar Sinha, full stack MERN developer',
 };
 
 export const seo = {
@@ -58,9 +56,9 @@ export const nav = [
   { n: '01', label: 'About', href: '/#about' },
   { n: '02', label: 'Process', href: '/#process' },
   { n: '03', label: 'Work', href: '/#work' },
-  { n: '06', label: 'Experience', href: '/#experience' },
-  { n: '07', label: 'Stack', href: '/#stack' },
-  { n: '09', label: 'Contact', href: '/#contact' },
+  { n: '05', label: 'Experience', href: '/#experience' },
+  { n: '06', label: 'Stack', href: '/#stack' },
+  { n: '08', label: 'Contact', href: '/#contact' },
 ];
 
 export const marquee = [
@@ -108,11 +106,12 @@ export type CaseStudy = {
   outcome: string[];
   stack: string[];
   url?: string;
+  repo?: string;
   image?: ImageMetadata;
   imageAlt?: string;
 };
 
-// The four engineering stories. Each gets its own indexable page at /projects/<slug>/
+// The three engineering stories. Each gets its own indexable page at /projects/<slug>/
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'ayurvishwa-crm',
@@ -165,6 +164,7 @@ export const caseStudies: CaseStudy[] = [
     outcome: ['Five isolated role dashboards', '8+ aggregation pipelines for real-time metrics', 'Double booking prevented at the database level', 'Live demo on Vercel'],
     stack: ['React 19', 'TypeScript', 'Node.js', 'Express 5', 'MongoDB', 'JWT'],
     url: 'https://hospital-management-system-phi-three.vercel.app',
+    repo: 'https://github.com/sagarsinha668/Hospital-Management-System',
     image: hospital,
     imageAlt: 'Ayurvishwa CRM admin dashboard listing clinics in Nashik, Pune and Mumbai with booking slots',
   },
@@ -233,6 +233,7 @@ export const caseStudies: CaseStudy[] = [
     outcome: ['Exact integer billing with per-store GSTINs', 'Gapless invoice numbering', 'Retry-safe payments', 'Live demo on Render'],
     stack: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'BullMQ', 'Web Audio API'],
     url: 'https://laundrify-igm9.onrender.com/',
+    repo: 'https://github.com/sagarsinha668/Laundrify',
     image: laundrify,
     imageAlt: 'Namo Laundry POS dashboard with revenue, outstanding amount, order status and the delivery plan',
   },
@@ -290,98 +291,57 @@ export const caseStudies: CaseStudy[] = [
     image: suitup,
     imageAlt: 'SuitUP ERP customer list with order counts and amounts due',
   },
+];
+
+export type Project = {
+  name: string;
+  kind: string;
+  text: string;
+  image?: ImageMetadata;
+  url?: string;   // live site / demo
+  repo?: string;  // public source code
+  href?: string;  // case study on this site
+  flow?: string[];
+  points?: string[]; // case studies: first outcomes, shown on the stacked cards
+  stack?: string[];
+};
+const cs = (slug: string): Project => {
+  const c = caseStudies.find((x) => x.slug === slug)!;
+  return { name: c.name, kind: c.kind, text: c.summary, image: c.image, url: c.url, repo: c.repo, href: `/projects/${c.slug}/`, flow: c.flow, points: c.outcome.slice(0, 3), stack: c.stack };
+};
+
+// Work, grouped by what it is (3-6 each). `stacked` renders the group as sticky stacked cards. Facts from Readme.md and the resume.
+export const projectGroups: { title: string; note: string; stacked?: boolean; items: Project[] }[] = [
   {
-    slug: 'willlikho-ai',
-    index: '04',
-    name: 'WillLikho AI',
-    title: 'WillLikho AI: AI-assisted estate planning for India',
-    seoTitle: 'WillLikho AI Case Study | AI Legal Document Generation | Shiv Sagar',
-    seoDescription:
-      'An AI-assisted Will-writing platform built with React 19, Node.js, MongoDB and Gemini Vision: deterministic legal rules, document data extraction and automated DOCX/PDF generation.',
-    keywords: ['AI legal document generation', 'Gemini Vision API', 'Document extraction', 'DOCX generation', 'React'],
-    kind: 'AI · Legal tech',
-    industry: 'Legal & finance',
-    summary: 'A guided flow that turns a family’s documents and answers into a legally structured Will.',
-    problem:
-      'Writing a legally sound Will in India is confusing and expensive. The rules depend on which succession act applies, and assets are spread across many documents.',
-    objectives: [
-      'Guide a person from first question to a finished Will.',
-      'Read details from their documents instead of making them type everything.',
-      'Keep legal logic predictable and reviewable.',
-      'Produce a correct DOCX/PDF every time.',
-    ],
-    role: 'Software developer at Tests & Funnels. I built the AI extraction pipeline, the rules engine integration, the form state and the document generator.',
-    built: 'A guided flow from screener to a finished Will, with AI reading documents and a human expert reviewing the result.',
-    flow: ['Screener', 'Payment', '65–80 question form', 'AI clarification', 'Expert review', 'Will as DOCX/PDF'],
-    architecture: [
-      { layer: 'Frontend', tech: 'React 19 + Zustand + Immer', note: 'A dependency graph decides which form sections appear.' },
-      { layer: 'API', tech: 'Node.js + Passport.js', note: 'OAuth 2.0 sessions and strict tenant isolation.' },
-      { layer: 'AI', tech: 'Google Gemini Vision', note: 'Reads Aadhaar, passbooks and deeds; fault-tolerant JSON parsing.' },
-      { layer: 'Documents', tech: 'docxtemplater', note: 'AST-based DOCX/PDF generation with dynamic clauses and asset tables.' },
-      { layer: 'Data', tech: 'MongoDB', note: 'Answers, documents and review state.' },
-    ],
-    decisions: [
-      {
-        title: 'AI reads, rules decide',
-        challenge: 'A language model can sound right and still be legally wrong.',
-        decision: 'Legal rules run in a deterministic engine. AI only extracts and clarifies; it never decides legal logic.',
-        why: 'The same answers always produce the same Will, and an expert can review why.',
-      },
-      {
-        title: 'Fault-tolerant extraction',
-        challenge: 'Model output is not always valid JSON.',
-        decision: 'A multimodal Gemini Vision pipeline with fault-tolerant JSON parsing.',
-        why: 'One malformed response doesn’t break a user’s session.',
-      },
-      {
-        title: 'Validated identifiers',
-        challenge: 'A wrong Aadhaar or IFSC in a Will is expensive to fix later.',
-        decision: 'Aadhaar checked with the Verhoeff checksum; IFSC, PRAN, UAN and demat formats validated too.',
-        why: 'Typos are caught while the person is still filling in the form.',
-      },
-      {
-        title: 'Document generation',
-        challenge: 'Every Will has different clauses and a different list of assets.',
-        decision: 'An AST-based docxtemplater pipeline fills one of three Will templates, inserting clauses and asset tables.',
-        why: 'Output is structured and repeatable, not string-concatenated.',
-      },
-    ],
-    security: ['OAuth 2.0 with Passport.js', 'Strict tenant isolation', 'Deterministic state tracking'],
-    outcome: ['End-to-end flow from screener to a generated Will', 'Three Will templates with dynamic asset tables', 'AI limited to extraction and clarification'],
-    stack: ['React 19', 'Node.js', 'MongoDB', 'Gemini Vision', 'docxtemplater', 'Passport.js'],
+    title: 'CRM & ERP projects',
+    note: 'Business systems with real money, bookings and data. Laundrify and the hospital CRM are open on GitHub; other CRMs and ERPs are under NDA.',
+    stacked: true,
+    items: [cs('ayurvishwa-crm'), cs('namo-laundry'), cs('suitup-erp')],
   },
-];
-
-// Pinned diagonal cascade 01-06: the four case studies plus one WordPress and one Shopify build
-export const featured = [
-  ...caseStudies.map((c) => ({ index: c.index, name: c.name, kind: c.kind, text: c.summary, stack: c.stack.slice(0, 3), href: `/projects/${c.slug}/`, live: c.url, image: c.image, alt: c.imageAlt })),
-  { index: '05', name: 'Manufyn', kind: 'WordPress · B2B manufacturing', text: 'A B2B manufacturing site with a materials library, TechArticle and FAQ schema, built to be found.', stack: ['WordPress', 'JSON-LD', 'Technical SEO'], href: undefined, live: 'https://manufyn.com/', image: manufyn, alt: 'Manufyn manufacturing website homepage' },
-  { index: '06', name: 'Sparclights', kind: 'Shopify · Lighting store', text: 'A lighting brand’s Shopify store: theme work and product-level SEO.', stack: ['Shopify Liquid', 'OS 2.0', 'Product SEO'], href: undefined, live: 'https://sparclights.in/', image: sparclights, alt: 'Sparclights Shopify store homepage' },
-];
-
-// Astro and React websites from Readme.md, shown under the six cards. Screenshots: full-page captures.
-export const showcase = [
-  { name: 'Tests & Funnels', tech: 'Astro', url: 'https://testsandfunnels.com/', image: shotTf },
-  { name: 'Figured', tech: 'Astro', url: 'https://figured.sbs/', image: shotFigured },
-  { name: 'Annanya Yoga', tech: 'Astro', url: 'https://www.annanyayoga.in/', image: shotAnnanya },
-  { name: 'GritForce8', tech: 'React', url: 'https://gritforce8.com/', image: shotGrit },
-  { name: 'Progressive Tooling Systems', tech: 'React', url: 'https://progressivetoolingsystems.com/', image: pts },
-  { name: 'Whispering Chevrons', tech: 'React', url: 'https://whisperingchevrons.in/', image: whispering },
-];
-
-export type LiveSite = { name: string; type: string; note: string; url?: string; image?: ImageMetadata };
-export const liveSites: LiveSite[] = [
-  { name: 'Annanya Yoga CRM', type: 'CRM', note: 'Studio CRM for leads, consults, trials and sessions. Private.', image: annanya },
-  { name: 'ProgressPlus', type: 'CRM', note: 'Client admin for programmes, sessions and assessments. Private.', image: progressplus },
-  { name: 'Ayurvishwa Healthcare', type: 'WordPress', note: 'EEAT location pages, claims rewritten for YMYL rules.', url: 'https://ayurvishwahealthcare.com/', image: ayurvishwa },
-  { name: 'Javitri Hospital', type: 'WordPress', note: 'Three IVF clinics in local search with one JSON-LD graph.', url: 'https://javitrihospital.co.in/' },
-  { name: 'Stickler', type: 'Shopify', note: 'Storefront customisation.', url: 'https://stickler.shop/' },
-  { name: 'Ayurvishwa Shop', type: 'Shopify', note: 'Storefront customisation.', url: 'https://shop.ayurvishwahealthcare.com/' },
-  { name: 'Young & Billionaire', type: 'Shopify', note: 'Fashion store with custom theme styling.', url: 'https://youngandbillionaire.co.in/', image: yab },
-  { name: 'PlanMyEstate', type: 'WordPress', note: 'Financial services site built around trust and leads.', url: 'https://planmyestate.in/', image: planmyestate },
-  { name: 'AthaYoga', type: 'WordPress', note: 'Yoga studio with class schedules.', url: 'https://athaayoga.com/', image: athaayoga },
-  { name: 'AliraStays', type: 'WordPress', note: 'Hospitality site with an easy inquiry flow.', url: 'https://alirastays.com/', image: alirastays },
-  { name: 'Prasar', type: 'WordPress', note: 'Corporate communications site.', url: 'https://prasar.net/', image: prasar },
+  {
+    title: 'React & Astro projects',
+    note: 'Fast marketing sites and web platforms, live for real clients.',
+    items: [
+      { name: 'Tests & Funnels', kind: 'Astro', text: 'Company website.', url: 'https://testsandfunnels.com/', image: shotTf },
+      { name: 'Figured', kind: 'Astro', text: 'Astro website.', url: 'https://figured.sbs/', image: shotFigured },
+      { name: 'Annanya Yoga', kind: 'Astro', text: 'Yoga studio website.', url: 'https://www.annanyayoga.in/', image: shotAnnanya },
+      { name: 'GritForce8', kind: 'React', text: 'MERN platform with dynamic content.', url: 'https://gritforce8.com/', image: shotGrit },
+      { name: 'Progressive Tooling Systems', kind: 'React', text: 'Tooling manufacturer platform on the MERN stack.', url: 'https://progressivetoolingsystems.com/', image: shotPts },
+      { name: 'Progress Plus', kind: 'React', text: 'In-home personal training in the GTA and Waterloo Region.', url: 'https://progressplus.ca/', image: shotProgress },
+    ],
+  },
+  {
+    title: 'WordPress & Shopify projects',
+    note: 'Sites and stores built to be found: technical SEO and schema on every one.',
+    items: [
+      { name: 'Manufyn', kind: 'WordPress', text: 'B2B manufacturing. Materials library, TechArticle and FAQ schema.', url: 'https://manufyn.com/', image: shotManufyn },
+      { name: 'Ayurvishwa Healthcare', kind: 'WordPress', text: 'EEAT location pages, claims rewritten for YMYL rules.', url: 'https://ayurvishwahealthcare.com/', image: shotAyur },
+      { name: 'Ayurvishwa Shop', kind: 'Shopify', text: 'Online store for the clinic’s Ayurvedic medicines.', url: 'https://shop.ayurvishwahealthcare.com/', image: shotAyurShop },
+      { name: 'Javitri Hospital', kind: 'WordPress', text: 'Three IVF clinics in local search with one JSON-LD graph.', url: 'https://javitrihospital.co.in/', image: shotJavitri },
+      { name: 'Sparclights', kind: 'Shopify', text: 'Lighting brand store: theme work and product SEO.', url: 'https://sparclights.in/', image: shotSparc },
+      { name: 'Stickler', kind: 'Shopify', text: 'Storefront customisation.', url: 'https://stickler.shop/', image: shotStickler },
+    ],
+  },
 ];
 
 export const principles = [

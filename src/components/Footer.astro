@@ -5,7 +5,10 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="wrap foot">
-    <p class="sig" aria-hidden="true">shiv.sagar<span>_</span></p>
+    <div>
+      <p class="sig" aria-hidden="true">shiv.sagar<span>_</span></p>
+      <p class="tag mono">{person.tagline}.</p>
+    </div>
     <nav aria-label="Footer" class="fnav mono">
       {nav.map((n) => <a href={n.href} class="ulink">{n.label}</a>)}
       <a href={person.resume} target="_blank" rel="noopener" class="ulink" data-track="resume_download">Résumé</a>
@@ -24,6 +27,7 @@ const year = new Date().getFullYear();
   .foot { display: grid; gap: var(--s7); }
   .sig { font-family: var(--mono); font-size: clamp(3rem, 13vw, 13rem); letter-spacing: -0.07em; line-height: 0.85; font-weight: 500; }
   .sig span { color: var(--red-2); }
+  .tag { margin-top: var(--s4); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--on-ink-2); }
   .fnav { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .fnav a { display: inline-flex; align-items: center; gap: 6px; }
   .gh { width: 14px; height: 14px; }

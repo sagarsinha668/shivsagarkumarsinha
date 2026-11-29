@@ -4,13 +4,13 @@ import { faq } from '../data/content';
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap grid">
     <div>
-      <span class="label"><b>[08]</b> FAQ</span>
-      <h2 class="h2" id="faq-title" data-split>Quick answers <span class="soft">for recruiters.</span></h2>
+      <span class="label"><b>[07]</b> FAQ</span>
+      <h2 class="h2" id="faq-title" data-split>Quick answers for <span class="hl">recruiters.</span></h2>
     </div>
     <div class="list">
       {faq.map((f, i) => (
         <details class="item" open={i === 0}>
-          <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <summary><h3 class="q">{f.q}</h3><span class="pm" aria-hidden="true"></span></summary>
           <div class="a"><p>{f.a}</p></div>
         </details>
       ))}
@@ -20,11 +20,11 @@ import { faq } from '../data/content';
 
 <style>
   .grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
-  .soft { color: var(--muted); }
   .list { border-top: 1px solid var(--line-2); }
   .item { border-bottom: 1px solid var(--line); }
   summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding-block: var(--s5); cursor: pointer; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); font-weight: 500; letter-spacing: -0.025em; transition: color 0.3s; }
   summary::-webkit-details-marker { display: none; }
+  .q { font: inherit; letter-spacing: inherit; } /* questions are h3s for search and assistants, styled as the summary */
   summary:hover { color: var(--red); }
   .pm { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
   .pm::before, .pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: currentColor; transition: transform 0.4s var(--ease); }

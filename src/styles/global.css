@@ -14,6 +14,8 @@
   --red-2: #ff3b4f;      /* bright end: gradients, and text on ink */
   --red-deep: #8e0016;
   --red-soft: #fbe5e8;
+  --cyan: #20d5fe;       /* Namo Laundry card only, owner request */
+  --cyan-soft: #d2f7ff;  /* light variant: 20% --cyan on white */
   --grad: linear-gradient(120deg, var(--red-deep) 0%, var(--red) 45%, var(--red-2) 100%);
   --on-ink: #f4f3ef;
   --on-ink-2: #a9a9b2;
@@ -83,7 +85,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; 
 }
 .label b { color: var(--red); font-weight: 500; }
 .h2 { font-size: var(--fs-h2); margin-top: var(--s5); max-width: 14ch; }
-.h2 .soft { color: var(--muted); }
+.hl { color: var(--red); } /* last word of every heading */
 .lead { font-size: var(--fs-lead); color: var(--ink-2); line-height: 1.5; letter-spacing: -0.01em; max-width: 40ch; }
 .mono { font-family: var(--mono); }
 
@@ -127,6 +129,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; 
 /* Inline text link with growing underline */
 .ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s var(--ease); }
 .ulink:hover { background-size: 100% 1px; }
+.ulink svg { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; } /* icon arrows sit in the text line */
 
 /* Blueprint column guides behind everything */
 .guides { position: fixed; inset: 0; z-index: -1; pointer-events: none; }

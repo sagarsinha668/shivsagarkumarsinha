@@ -5,7 +5,7 @@ import { nav, person } from '../data/content';
 <header class="nav" data-nav>
   <div class="wrap bar">
     <a href="/" class="logo" aria-label={`${person.name}, home`}>
-      <img src="/favicon.svg" alt="" width="28" height="28" />
+      <img src="/favicon.svg" alt={`${person.brand} logo`} width="28" height="28" />
       <span class="mono">shiv.sagar<span class="caret" aria-hidden="true">_</span></span>
     </a>
 
@@ -36,9 +36,9 @@ import { nav, person } from '../data/content';
         ))}
       </ol>
       <div class="sheet-foot mono">
-        <a href={person.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp ↗</a>
-        <a href={person.phoneHref} data-track="call_click">Call ↗</a>
-        <a href={person.resume} target="_blank" rel="noopener" data-track="resume_download">Résumé ↗</a>
+        <a href={person.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp <Icon name="ArrowUpRight" /></a>
+        <a href={person.phoneHref} data-track="call_click">Call <Icon name="ArrowUpRight" /></a>
+        <a href={person.resume} target="_blank" rel="noopener" data-track="resume_download">Résumé <Icon name="ArrowUpRight" /></a>
       </div>
     </nav>
   </div>
@@ -91,6 +91,7 @@ import { nav, person } from '../data/content';
   .sheet li .mono { font-size: 0.75rem; color: var(--red); letter-spacing: 0; font-weight: 500; }
   .sheet-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 32px; font-size: 0.85rem; }
   .sheet-foot a { text-decoration: underline; text-underline-offset: 4px; }
+  .sheet-foot :global(svg) { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; }
 
   @media (max-width: 1120px) {
     .bar { grid-template-columns: 1fr auto; }

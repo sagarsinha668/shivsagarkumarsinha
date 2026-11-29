@@ -34,7 +34,7 @@ Wordmark: `shiv.sagar_` in Geist Mono with a blinking red caret.
 | `--red-soft` | `#FBE5E8` | Tinted chips |
 | `--grad` | deep → red → bright | Primary button hover, process numbers and rail |
 
-Rules: no blue anywhere (owner decision, Nov 2026). Red is the only accent and matches the avatar's
+Rules: no blue anywhere (owner decision, Nov 2026; one exception: the Namo Laundry card is light cyan, `--cyan-soft`). Red is the only accent and matches the avatar's
 background. Ink fills for highlighted cards (How I build) and the footer.
 
 ## 4. Typography

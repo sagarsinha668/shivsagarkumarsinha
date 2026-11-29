@@ -51,20 +51,20 @@ const graph = [
         <ol><li><a href="/" class="ulink">Home</a></li><li><a href="/#work" class="ulink">Projects</a></li><li aria-current="page">{c.name}</li></ol>
       </nav>
       <span class="label"><b>[{c.index}]</b> Case study · {c.kind}</span>
-      <h1 data-split>{c.title}</h1>
+      <h1 data-split>{c.title.split(' ').slice(0, -1).join(' ')} <span class="hl">{c.title.split(' ').at(-1)}</span></h1>
       <p class="lead">{c.summary}</p>
 
       <dl class="meta">
         <div><dt>Role</dt><dd>{c.role}</dd></div>
         <div><dt>Industry</dt><dd>{c.industry}</dd></div>
         <div><dt>Stack</dt><dd>{c.stack.join(', ')}</dd></div>
-        <div><dt>Live</dt><dd>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" class="ulink accent" data-track="live_project_click">Open the live demo ↗<span class="sr-only"> (new tab)</span></a> : 'Private client system'}</dd></div>
+        <div><dt>Live</dt><dd>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" class="ulink accent" data-track="live_project_click">Open the live demo <Icon name="ArrowUpRight" /><span class="sr-only"> (new tab)</span></a> : 'Private client system'}</dd></div>
       </dl>
     </header>
 
     {c.image && (
       <figure class="wrap shot" data-reveal>
-        <Image src={c.image} alt={c.imageAlt ?? `${c.name} screenshot`} widths={[640, 1024, 1440]} sizes="(max-width: 1360px) 92vw, 1260px" loading="eager" fetchpriority="high" />
+        <Image src={c.image} alt={`${c.imageAlt ?? c.name}, built by ${person.brand}`} widths={[640, 1024, 1440]} sizes="(max-width: 1360px) 92vw, 1260px" loading="eager" fetchpriority="high" />
         <figcaption class="mono">{c.imageAlt}</figcaption>
       </figure>
     )}
@@ -136,7 +136,7 @@ const graph = [
     </aside>
 
     <section class="wrap cta" aria-labelledby="cta">
-      <h2 id="cta">Want this kind of engineering on your team?</h2>
+      <h2 id="cta">Want this kind of engineering on your <span class="hl">team?</span></h2>
       <div class="btns">
         <a href={person.whatsapp} class="btn btn-ink" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp me <Icon name="ArrowUpRight" /></a>
         <a href={`/projects/${next.slug}/`} class="btn btn-line">Next: {next.name} <Icon name="ArrowRight" /></a>

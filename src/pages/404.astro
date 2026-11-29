@@ -3,17 +3,18 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
 import { caseStudies } from '../data/content';
 ---
 <Base title="Page not found | Shiv Sagar Kumar Sinha" description="This page does not exist." noindex>
   <Nav />
   <main id="main" class="wrap nf">
     <p class="mono code">HTTP 404 · route not found</p>
-    <h1>Nothing lives at this <span>URL.</span></h1>
+    <h1>Nothing lives at this <span class="hl">URL.</span></h1>
     <p class="lead">Try the homepage or one of the case studies.</p>
     <ul class="mono">
-      <li><a href="/" class="ulink">→ Home</a></li>
-      {caseStudies.map((c) => <li><a href={`/projects/${c.slug}/`} class="ulink">→ {c.name}</a></li>)}
+      <li><a href="/" class="ulink"><Icon name="ArrowRight" /> Home</a></li>
+      {caseStudies.map((c) => <li><a href={`/projects/${c.slug}/`} class="ulink"><Icon name="ArrowRight" /> {c.name}</a></li>)}
     </ul>
   </main>
   <Footer />
@@ -22,7 +23,6 @@ import { caseStudies } from '../data/content';
   .nf { min-height: 80svh; padding-top: 160px; padding-bottom: var(--s9); }
   .code { color: var(--red); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; }
   h1 { font-size: clamp(3rem, 9vw, 8rem); letter-spacing: -0.06em; margin-top: var(--s5); max-width: 12ch; }
-  h1 span { color: var(--muted); }
   .lead { margin-top: var(--s5); }
   ul { margin-top: var(--s6); display: grid; gap: 10px; font-size: 0.9rem; }
 </style>

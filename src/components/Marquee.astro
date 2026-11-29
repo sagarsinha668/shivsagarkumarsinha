@@ -1,10 +1,11 @@
 ---
+import Icon from './Icon.astro';
 import { marquee } from '../data/content';
 ---
 <div class="marquee" data-marquee aria-hidden="true">
   <div class="track" data-marquee-track>
     {[0, 1].map(() => (
-      <div class="row">{marquee.map((m) => <span>{m}<i>✳</i></span>)}</div>
+      <div class="row">{marquee.map((m) => <span>{m}<i><Icon name="Asterisk" /></i></span>)}</div>
     ))}
   </div>
 </div>
@@ -15,5 +16,6 @@ import { marquee } from '../data/content';
   .track { display: flex; width: max-content; will-change: transform; }
   .row { display: flex; flex-shrink: 0; }
   span { display: inline-flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); padding-right: clamp(18px, 2.4vw, 36px); font-size: clamp(1.6rem, 3.6vw, 3.4rem); font-weight: 500; letter-spacing: -0.04em; white-space: nowrap; line-height: 1.1; }
-  i { font-style: normal; color: var(--red-2); font-size: 0.6em; }
+  i { display: inline-flex; color: var(--red-2); }
+  i :global(svg) { width: 0.6em; height: 0.6em; stroke-width: 2.5; }
 </style>

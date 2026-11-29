@@ -1,7 +1,8 @@
 // About photo, three acts on one particle grid (three.js, loaded lazily from motion.ts):
 //   1. enter:  random code glyphs scramble, then resolve into the photo (time-based)
 //   2. read:   the photo sits still while the story is read (sticky column)
-//   3. leave:  each cell turns into an ASCII glyph matching its brightness, then drifts away like dust (scroll-scrubbed)
+//   3. dust:   each cell turns into an ASCII glyph matching its brightness, then drifts away like dust.
+//              Scrubbed while the photo is stuck and the story scrolls past it.
 // The <img> underneath stays as the fallback for no WebGL / reduced motion.
 import {
   BufferAttribute, BufferGeometry, CanvasTexture, LinearSRGBColorSpace, NoColorSpace,
@@ -10,8 +11,7 @@ import {
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const COLS = 72;
-const ROWS = 96; // photo is 3:4
+const COLS = 72; // rows follow the photo's own aspect ratio (see initAsh)
 // Canvas overflows the frame so dust can drift out (frame units)
 const PAD = { x: 0.25, top: 0.45, bottom: 0.15 };
 const OVER = 1.12; // point size vs cell size
@@ -113,8 +113,9 @@ export async function initAsh(frame: HTMLElement, section: HTMLElement) {
 
   // Copy into a canvas: three sizes an <img> texture by its CSS box, which overflows on upload
   const src = document.createElement('canvas');
+  const ROWS = Math.round((COLS * img.naturalHeight) / img.naturalWidth);
   src.width = 600;
-  src.height = 800;
+  src.height = Math.round((600 * img.naturalHeight) / img.naturalWidth);
   src.getContext('2d')!.drawImage(img, 0, 0, src.width, src.height);
   const tex = new CanvasTexture(src);
   tex.colorSpace = NoColorSpace;
@@ -173,11 +174,15 @@ export async function initAsh(frame: HTMLElement, section: HTMLElement) {
     once: true,
     onEnter: () => gsap.to(u.uReveal, { value: 1, duration: 2.2, ease: 'power2.inOut', onComplete: () => (dirty = true) }),
   });
-  // Act 3 runs over the end of the About section, after the story has been read
+  // Act 3: scroll drives the dust
+  const col = frame.closest<HTMLElement>('.photo-col') ?? frame;
+  const stuck = () => getComputedStyle(col).position === 'sticky';
   ScrollTrigger.create({
-    trigger: section,
-    start: 'bottom 95%',
-    end: 'bottom 30%',
+    trigger: col.parentElement ?? section,
+    // Desktop: from the moment the photo sticks (story starts moving past it) to just before it scrolls on.
+    // Phones (no sticky): while the photo itself scrolls up out of view.
+    start: () => (stuck() ? `top ${parseFloat(getComputedStyle(col).top) || 0}px` : 'top 15%'),
+    end: () => `+=${stuck() ? Math.max(300, (col.parentElement?.offsetHeight ?? 0) - col.offsetHeight - 60) : frame.offsetHeight * 0.9}`,
     scrub: 0.6,
     onUpdate: (s) => { u.uAsh.value = s.progress; dirty = true; },
   });

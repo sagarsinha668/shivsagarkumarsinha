@@ -40,7 +40,6 @@ const total = String(process.length).padStart(2, '0');
 <style>
   .intro { margin-bottom: var(--s7); }
   .title { font-size: var(--fs-h2); max-width: 12ch; margin-top: var(--s5); }
-  .hl { color: var(--red); }
   .intro .lead { margin-top: var(--s5); max-width: 32ch; }
   .count { display: none; margin-top: var(--s6); font-size: var(--fs-label); color: var(--muted); letter-spacing: 0.06em; } /* only meaningful while pinned */
   .count span { color: var(--ink); }
@@ -75,9 +74,10 @@ const total = String(process.length).padStart(2, '0');
      (positions from motion.ts), so the title can never be covered or cropped. */
   @media (min-width: 1024px) and (min-height: 560px) {
     .stage { height: 100svh; }
-    .frame { height: 100%; padding-block: 96px 40px; display: grid; grid-template-columns: minmax(240px, 0.36fr) 1fr; gap: clamp(32px, 4vw, 64px); }
-    .intro { align-self: center; margin: 0; }
-    .title { font-size: clamp(2.2rem, min(4vw, 7.5svh), 4.2rem); max-width: 8ch; }
+    .frame { height: 100%; padding-block: 96px 40px; display: grid; grid-template-columns: minmax(220px, 0.3fr) 1fr; gap: clamp(24px, 2.5vw, 40px); }
+    .intro { align-self: center; margin: 0; container-type: inline-size; }
+    /* Heading fills its column ('project' / 'moves.' measure 3.08em), so no dead space before the cards */
+    .title { font-size: clamp(2.2rem, min(100cqi / 3.15, 10svh), 6rem); max-width: none; }
     .count { display: block; }
     .deck { position: relative; display: block; height: 100%; }
     .card { position: absolute; left: 0; top: 0; width: clamp(260px, min(26vw, calc((100svh - 240px) * 1.15)), 380px); will-change: transform; }

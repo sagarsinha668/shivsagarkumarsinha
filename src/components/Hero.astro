@@ -9,11 +9,63 @@ const urls = (await Promise.all(frames.map((f) => getImage({ src: f, width: 520 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap grid">
     <div class="copy">
+      <span class="kicker mono" data-hero-in>{person.tagline}</span>
       <h1 id="hero-title" class="name">
         <span class="mask"><span class="ln" data-hero-line>Shiv Sagar</span></span>
-        <span class="mask"><span class="ln" data-hero-line>Kumar Sinha<span class="dot">.</span></span></span>
+        <span class="mask"><span class="ln" data-hero-line><span>Kumar</span> <span class="hl">Sinha</span></span></span>
         <span class="role" data-hero-in>MERN Full Stack Software Developer</span>
       </h1>
+      <script is:inline>
+        // Name decodes from random letters, left to right (Razorpay AI Builders style). Inline so it starts with the
+        // first paint instead of waiting for the animation bundle; the HTML keeps the real text for crawlers.
+        (function () {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var set = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', started = false;
+          var go = function () {
+            if (started) return;
+            started = true;
+            document.querySelectorAll('[data-hero-line]').forEach(function (el, line) {
+              // Work on the text nodes, so markup inside the line (the red last name) is kept
+              var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              while (w.nextNode()) nodes.push({ n: w.currentNode, t: w.currentNode.nodeValue });
+              var total = nodes.reduce(function (a, x) { return a + x.t.length; }, 0);
+              // Freeze each word's width while its letters change, so the red last name never moves (CLS stays 0)
+              var words = Array.prototype.slice.call(el.children);
+              words.forEach(function (b) { var wd = b.getBoundingClientRect().width; b.style.display = 'inline-block'; b.style.width = wd + 'px'; });
+              var start = performance.now() + line * 180, dur = 1100, last = 0;
+              (function tick(now) {
+                var p = Math.max(0, (now - start) / dur);
+                if (p >= 1) {
+                  nodes.forEach(function (x) { x.n.nodeValue = x.t; });
+                  words.forEach(function (b) { b.style.display = ''; b.style.width = ''; });
+                  return;
+                }
+                if (now - last > 45) { // re-roll about 20 times a second, like the reference
+                  last = now;
+                  var at = 0;
+                  nodes.forEach(function (x) {
+                    var out = '';
+                    for (var i = 0; i < x.t.length; i++, at++) out += x.t[i] === ' ' || at < p * total ? x.t[i] : set[(Math.random() * set.length) | 0];
+                    x.n.nodeValue = out;
+                  });
+                }
+                requestAnimationFrame(tick);
+              })(performance.now());
+            });
+          };
+          // Start once the first frame is on screen and the fonts are in: scrambling before first paint can't be seen,
+          // and word widths must be measured in the final font.
+          var waiting = 2, kick = function () { if (--waiting === 0) go(); };
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick); else kick();
+          try {
+            var po = new PerformanceObserver(function (list) {
+              if (list.getEntriesByName('first-contentful-paint').length) { po.disconnect(); kick(); }
+            });
+            po.observe({ type: 'paint', buffered: true });
+          } catch (e) { kick(); }
+          setTimeout(go, 2500); // browsers without paint timing
+        })();
+      </script>
       <p class="lead" data-hero-in>
         I build the software small businesses run on: <strong>CRMs, ERPs, POS systems, storefronts and AI tools</strong>,
         with React, Node.js and TypeScript.
@@ -27,7 +79,7 @@ const urls = (await Promise.all(frames.map((f) => getImage({ src: f, width: 520 
     <div class="side">
     <figure class="avatar" data-avatar data-frames={JSON.stringify(urls)} data-rest={REST}>
       <div class="stage">
-        <Image src={frames[REST]} alt={`3D felt-style avatar of ${person.name}, smiling, in a pink shirt`} widths={[400, 520]} sizes="(max-width: 960px) 78vw, 34vw" loading="eager" fetchpriority="high" />
+        <Image src={frames[REST]} alt={`${person.brand}, as a smiling 3D felt-style avatar`} widths={[400, 520]} sizes="(max-width: 960px) 78vw, 34vw" loading="eager" fetchpriority="high" />
       </div>
       <figcaption class="readout mono" aria-hidden="true">
         <span>fig.01 — move your cursor</span>
@@ -54,18 +106,20 @@ const urls = (await Promise.all(frames.map((f) => getImage({ src: f, width: 520 
     grid-template-rows: 1fr auto; align-items: center;
   }
 
-  .copy { grid-column: 1 / span 7; min-width: 0; padding-block: var(--s5); }
-  /* Sized so 'Kumar Sinha.' always fits 7 of 12 columns (it never wraps or clips) */
-  .name { font-size: clamp(2.8rem, min(7vw, 11.5svh), 7.4rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+  .copy { grid-column: 1 / span 7; min-width: 0; padding-block: var(--s5); container-type: inline-size; }
+  /* The name fills its column: 'Kumar Sinha' is 5.4em wide, so 100cqi / 5.55 leaves a hair of room for the
+     decode's wider letters. Height cap keeps the whole hero on one screen. */
+  .name { font-size: clamp(2.8rem, min(100cqi / 5.55, 15svh), 9.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
   .mask { display: block; overflow: clip; padding-bottom: 0.04em; }
   .ln { display: block; white-space: nowrap; }
-  .dot { color: var(--red); }
   /* Intro in CSS: starts at first paint, no JS needed. Reduced motion collapses it (global rule). */
   .ln { animation: rise 1.3s var(--ease) both; }
   .mask:nth-child(2) .ln { animation-delay: 0.08s; }
   [data-hero-in] { animation: fade-up 1s var(--ease) 0.35s both; }
   @keyframes rise { from { transform: translateY(105%); } }
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: var(--s4); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); }
+  .kicker::before { content: ''; width: 28px; height: 2px; background: var(--grad); border-radius: 2px; }
   .role { display: block; margin-top: var(--s5); font-family: var(--mono); font-size: clamp(0.8rem, 0.7rem + 0.35vw, 1rem); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); line-height: 1.4; }
   .lead { margin-top: var(--s5); max-width: 36ch; }
   .lead strong { color: var(--ink); font-weight: 500; }
@@ -91,6 +145,15 @@ const urls = (await Promise.all(frames.map((f) => getImage({ src: f, width: 520 
   .facts dt { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .facts dd { margin-top: 4px; font-weight: 500; letter-spacing: -0.01em; }
 
+  /* Short laptop windows: tighten the spacing (not the name) so the hero still fits one screen */
+  @media (min-width: 961px) and (max-height: 720px) {
+    .copy { padding-block: var(--s3); }
+    .role { margin-top: var(--s4); }
+    .lead { margin-top: var(--s4); }
+    .cta { margin-top: var(--s5); }
+    .side { padding-block: var(--s3); }
+    .facts div { padding-block: var(--s3); }
+  }
   @media (max-width: 960px) {
     .grid { grid-template-rows: auto; }
     .copy { grid-column: 1 / -1; padding-block: var(--s6) var(--s5); order: 1; }
