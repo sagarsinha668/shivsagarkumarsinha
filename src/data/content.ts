@@ -10,12 +10,15 @@ import manufyn from '../assets/work/manufyn.webp';
 import ayurvishwa from '../assets/work/ayurvishwa.webp';
 import pts from '../assets/work/pts.png';
 import whispering from '../assets/work/whispering.png';
-import gritforce8 from '../assets/work/gritforce8.png';
 import planmyestate from '../assets/work/planmyestate.webp';
 import athaayoga from '../assets/work/athaayoga.webp';
 import alirastays from '../assets/work/alirastays.webp';
 import prasar from '../assets/work/prasar.webp';
 import sparclights from '../assets/work/sparclights.webp';
+import shotTf from '../assets/showcase/testsandfunnels.webp';
+import shotFigured from '../assets/showcase/figured.webp';
+import shotAnnanya from '../assets/showcase/annanyayoga.webp';
+import shotGrit from '../assets/showcase/gritforce8.webp';
 import yab from '../assets/work/yab.png';
 
 export const person = {
@@ -52,11 +55,12 @@ export const seo = {
 
 // n matches the [0n] label on each homepage section
 export const nav = [
-  { n: '01', label: 'Work', href: '/#work' },
-  { n: '02', label: 'About', href: '/#about' },
-  { n: '05', label: 'Experience', href: '/#experience' },
-  { n: '06', label: 'Stack', href: '/#stack' },
-  { n: '08', label: 'Contact', href: '/#contact' },
+  { n: '01', label: 'About', href: '/#about' },
+  { n: '02', label: 'Process', href: '/#process' },
+  { n: '03', label: 'Work', href: '/#work' },
+  { n: '06', label: 'Experience', href: '/#experience' },
+  { n: '07', label: 'Stack', href: '/#stack' },
+  { n: '09', label: 'Contact', href: '/#contact' },
 ];
 
 export const marquee = [
@@ -68,8 +72,7 @@ export const marquee = [
 export const stats = [
   { n: 10, label: 'WordPress websites' },
   { n: 5, label: 'Shopify stores' },
-  { n: 5, label: 'Astro websites' },
-  { n: 5, label: 'React platforms' },
+  { n: 10, label: 'Astro & React websites' },
   { n: 5, label: 'CRM, ERP & POS systems' },
 ];
 
@@ -356,20 +359,25 @@ export const featured = [
   { index: '06', name: 'Sparclights', kind: 'Shopify · Lighting store', text: 'A lighting brand’s Shopify store: theme work and product-level SEO.', stack: ['Shopify Liquid', 'OS 2.0', 'Product SEO'], href: undefined, live: 'https://sparclights.in/', image: sparclights, alt: 'Sparclights Shopify store homepage' },
 ];
 
+// Astro and React websites from Readme.md, shown under the six cards. Screenshots: full-page captures.
+export const showcase = [
+  { name: 'Tests & Funnels', tech: 'Astro', url: 'https://testsandfunnels.com/', image: shotTf },
+  { name: 'Figured', tech: 'Astro', url: 'https://figured.sbs/', image: shotFigured },
+  { name: 'Annanya Yoga', tech: 'Astro', url: 'https://www.annanyayoga.in/', image: shotAnnanya },
+  { name: 'GritForce8', tech: 'React', url: 'https://gritforce8.com/', image: shotGrit },
+  { name: 'Progressive Tooling Systems', tech: 'React', url: 'https://progressivetoolingsystems.com/', image: pts },
+  { name: 'Whispering Chevrons', tech: 'React', url: 'https://whisperingchevrons.in/', image: whispering },
+];
+
 export type LiveSite = { name: string; type: string; note: string; url?: string; image?: ImageMetadata };
 export const liveSites: LiveSite[] = [
-  { name: 'Annanya Yoga', type: 'Astro + CRM', note: 'Astro website, plus a studio CRM for leads, consults, trials and sessions.', url: 'https://www.annanyayoga.in/', image: annanya },
+  { name: 'Annanya Yoga CRM', type: 'CRM', note: 'Studio CRM for leads, consults, trials and sessions. Private.', image: annanya },
   { name: 'ProgressPlus', type: 'CRM', note: 'Client admin for programmes, sessions and assessments. Private.', image: progressplus },
   { name: 'Ayurvishwa Healthcare', type: 'WordPress', note: 'EEAT location pages, claims rewritten for YMYL rules.', url: 'https://ayurvishwahealthcare.com/', image: ayurvishwa },
   { name: 'Javitri Hospital', type: 'WordPress', note: 'Three IVF clinics in local search with one JSON-LD graph.', url: 'https://javitrihospital.co.in/' },
-  { name: 'Progressive Tooling Systems', type: 'React', note: 'Tooling manufacturer platform on the MERN stack.', url: 'https://progressivetoolingsystems.com/', image: pts },
-  { name: 'GritForce8', type: 'React', note: 'MERN platform with dynamic content.', url: 'https://gritforce8.com/', image: gritforce8 },
-  { name: 'Whispering Chevrons', type: 'React', note: 'Full-stack app with secure backend flows.', url: 'https://whisperingchevrons.in/', image: whispering },
   { name: 'Stickler', type: 'Shopify', note: 'Storefront customisation.', url: 'https://stickler.shop/' },
   { name: 'Ayurvishwa Shop', type: 'Shopify', note: 'Storefront customisation.', url: 'https://shop.ayurvishwahealthcare.com/' },
   { name: 'Young & Billionaire', type: 'Shopify', note: 'Fashion store with custom theme styling.', url: 'https://youngandbillionaire.co.in/', image: yab },
-  { name: 'Tests & Funnels', type: 'Astro', note: 'Company website.', url: 'https://testsandfunnels.com/' },
-  { name: 'Figured', type: 'Astro', note: 'Astro website.', url: 'https://figured.sbs/' },
   { name: 'PlanMyEstate', type: 'WordPress', note: 'Financial services site built around trust and leads.', url: 'https://planmyestate.in/', image: planmyestate },
   { name: 'AthaYoga', type: 'WordPress', note: 'Yoga studio with class schedules.', url: 'https://athaayoga.com/', image: athaayoga },
   { name: 'AliraStays', type: 'WordPress', note: 'Hospitality site with an easy inquiry flow.', url: 'https://alirastays.com/', image: alirastays },
@@ -377,10 +385,20 @@ export const liveSites: LiveSite[] = [
 ];
 
 export const principles = [
-  { title: 'Money is an integer', text: 'Paise, not floats. Prices snapshotted at order time.', code: 'total_paise: 40120  // ₹401.20' },
-  { title: 'IDs never collide', text: 'Atomic counters and RPCs, safe under concurrency.', code: 'select next_order_no(); -- SU-1043' },
-  { title: 'Retries are safe', text: 'Idempotency keys, so a double tap is not a double charge.', code: 'Idempotency-Key: 7f3c…e91 → 200 (cached)' },
-  { title: 'Tenants never leak', text: 'Row-Level Security and store scoping on every query.', code: 'using (shop_id = auth_shop_id())' },
+  { icon: 'Coins', title: 'Money is an integer', text: 'Paise, not floats. Prices snapshotted at order time.' },
+  { icon: 'Hash', title: 'IDs never collide', text: 'Atomic counters and RPCs, safe under concurrency.' },
+  { icon: 'RefreshCw', title: 'Retries are safe', text: 'Idempotency keys, so a double tap is not a double charge.' },
+  { icon: 'Lock', title: 'Tenants never leak', text: 'Row-Level Security and store scoping on every query.' },
+];
+
+// How a project moves: six steps, shown as the pinned 01-06 cascade (section 02). Copy from the owner.
+export const process = [
+  { icon: 'Telescope', title: 'Discovery', text: 'Understanding your business, target audience, and project goals to ensure a solid foundation.' },
+  { icon: 'Workflow', title: 'Planning', text: 'Creating comprehensive sitemaps, wireframes, and defining the technical architecture.' },
+  { icon: 'PenTool', title: 'Design', text: 'We create visually appealing and user-focused designs that enhance the user experience.' },
+  { icon: 'CodeXml', title: 'Development', text: 'Translating designs into responsive, functional, and technically optimized code.' },
+  { icon: 'BugOff', title: 'Testing', text: 'Ensuring cross-browser compatibility, fast load times, and completely bug-free performance.' },
+  { icon: 'Rocket', title: 'Deployment', text: 'Launching your high-performing website on live servers with final SEO optimizations.' },
 ];
 
 export const experience = [

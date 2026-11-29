@@ -7,7 +7,7 @@ import { liveSites } from '../data/content';
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="label"><b>[03]</b> More live work</span>
+        <span class="label"><b>[04]</b> More live work</span>
         <h2 class="h2" id="live-title" data-split>Real businesses, <span class="soft">real traffic.</span></h2>
       </div>
       <p class="aside">WordPress, Shopify, Astro and React builds. Several more CRMs and ERPs are under NDA; happy to walk through them in an interview.</p>
@@ -18,7 +18,7 @@ import { liveSites } from '../data/content';
         const Tag = s.url ? 'a' : 'div';
         return (
           <li data-reveal>
-            <Tag class="row" {...(s.url ? { href: s.url, target: '_blank', rel: 'noopener noreferrer', 'data-cursor': 'Visit', 'data-track': 'live_site_click' } : {})}>
+            <Tag class="row" {...(s.url ? { href: s.url, target: '_blank', rel: 'noopener noreferrer', 'data-track': 'live_site_click' } : {})}>
               <span class="i mono">{String(i + 1).padStart(2, '0')}</span>
               <span class="name">{s.name}</span>
               <span class="note">{s.note}</span>
@@ -46,7 +46,7 @@ import { liveSites } from '../data/content';
     display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.6fr) 120px 40px; align-items: center; gap: var(--s4);
     padding-block: var(--s5); border-bottom: 1px solid var(--line); position: relative; transition: padding 0.5s var(--ease), color 0.3s;
   }
-  a.row:hover { padding-inline: var(--s4); color: var(--blue); }
+  a.row:hover { padding-inline: var(--s4); color: var(--red); }
   .row::before { content: ''; position: absolute; inset: 0; background: var(--card); transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--ease); z-index: -1; }
   a.row:hover::before { transform: none; }
   .i { font-size: var(--fs-label); color: var(--muted); }

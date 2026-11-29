@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "portfolio", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4321"], "port": 4321 }
+    { "name": "portfolio", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4321"], "port": 4321 },
+    { "name": "old-site", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "4330", "-d", "old-site"], "port": 4330 }
   ]
 }

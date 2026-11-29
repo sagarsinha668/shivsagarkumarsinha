@@ -135,7 +135,7 @@ export async function initAsh(frame: HTMLElement, section: HTMLElement) {
     uTex: { value: tex }, uAtlas: { value: atlas() },
     uReveal: { value: 0 }, uAsh: { value: 0 }, uTime: { value: 0 },
     uSize: { value: 1 }, uCell: { value: [1 / COLS, 1 / ROWS] }, uRadius: { value: 0.05 },
-    uAspect: { value: [1, ROWS / COLS] }, uInk: { value: hex('--ink') }, uAccent: { value: hex('--blue') },
+    uAspect: { value: [1, ROWS / COLS] }, uInk: { value: hex('--ink') }, uAccent: { value: hex('--red') },
   };
   const mat = new ShaderMaterial({ uniforms: u, vertexShader: vert, fragmentShader: frag, transparent: true, depthTest: false });
   const scene = new Scene();

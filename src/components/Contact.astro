@@ -19,17 +19,17 @@ const ways = [
   { label: 'Instagram', value: `@${person.handle}`, href: person.instagram, ext: true, track: 'instagram_click', svg: brand.ig },
 ];
 ---
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap grid">
     <div class="copy">
-      <span class="label"><b>[08]</b> Contact</span>
+      <span class="label"><b>[09]</b> Contact</span>
       <h2 class="big" id="contact-title" data-split>Let's build something that <span class="hl">works.</span></h2>
       <p class="lead">Hiring for a full-stack or frontend role? WhatsApp is the fastest way to reach me. No forms: tap, call or write.</p>
 
       <ul class="ways">
         {ways.map((w) => (
           <li>
-            <a class:list={['way', { primary: w.primary }]} href={w.href} data-track={w.track} data-magnetic-row
+            <a class:list={['way', { primary: w.primary }]} href={w.href} data-track={w.track}
               {...(w.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
               <span class="ic">{w.svg ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.svg} fill="currentColor" /></svg> : <Icon name={w.icon!} />}</span>
               <span class="k mono">{w.label}</span>
@@ -53,10 +53,10 @@ const ways = [
 </section>
 
 <style>
-  .contact { padding-block: var(--section) var(--s9); border-top: 1px solid var(--line); }
+  .contact { border-top: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 100px); align-items: end; }
   .big { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: var(--s5); max-width: 11ch; }
-  .hl { color: var(--blue); }
+  .hl { color: var(--red); }
   .copy .lead { margin-top: var(--s6); }
 
   .ways { margin-top: var(--s7); border-top: 1px solid var(--line-2); }

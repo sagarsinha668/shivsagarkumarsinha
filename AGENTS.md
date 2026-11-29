@@ -28,15 +28,15 @@ npm run preview
 3. **Content lives in `src/data/content.ts`.** Components never hard-code copy. Add a case study by adding
    an object to `caseStudies`; its page, sitemap entry, llms.txt line and JSON-LD are generated.
 4. **Never invent metrics, testimonials or claims.** Facts come from the resume PDF and `Readme.md` only.
-5. **Colours, fonts, spacing only from tokens** in `src/styles/global.css`. Small coral text uses
-   `--coral-ink` (contrast); `--coral` is for large text and dots.
+5. **Colours, fonts, spacing only from tokens** in `src/styles/global.css`. Accent is
+   `--red` (#c7001f, the only accent; no blue) and `--grad`; `--red-2` for red on ink.
 6. **Light theme only** (owner decision, Nov 2026).
 7. **Accessibility:** semantic HTML, one `<h1>` per page, alt text, visible focus, keyboard reachable,
    `prefers-reduced-motion` respected. SplitText must use `aria: 'none'`.
 8. **Mobile first.** Rails use native `overflow-x` + `scroll-snap`; desktop may pin/enhance with GSAP.
 9. **Performance budget (Lighthouse mobile):** CLS 0, TBT < 200 ms, LCP < 2.5 s. To keep it:
    - the motion bundle loads after the `load` event (Base.astro); hero intro is CSS, not JS;
-   - the hero 3D face starts WebGL only on first user intent; the photo underneath is the LCP image
+   - the hero avatar loads its 23 other frames only on first user intent; the rest frame is the LCP image
      and is preloaded from `index.astro` with the same `getImage` options as `Hero.astro`;
    - GTM (GA4 + Clarity) loads on first interaction or after 8 s;
    - setup in `motion.ts` runs as a queue of small tasks (`tasks.push`); add to the queue, don't run big
@@ -51,7 +51,8 @@ src/
   data/ascii.ts          generated text portrait (Contact)
   styles/global.css      design tokens, base styles, utilities
   scripts/motion.ts      Lenis + GSAP choreography + micro-interactions (attribute driven)
-  scripts/face.ts        hero 3D head: plain WebGL2, depth-displaced mesh, neck pivot
+  scripts/avatar.ts      hero avatar: 47 video frames; one target from cursor x + scroll (down = left), position-blended frames, idle sway
+  data/avatar.ts         the frame list and the rest frame
   scripts/ash.ts         About photo: glyphs -> photo -> ASCII dust (three.js, lazy)
   layouts/Base.astro     <head>: per-page SEO, canonical, OG/Twitter, JSON-LD graph, fonts, GTM, click tracking
   components/            one file per section
@@ -60,9 +61,9 @@ src/
   pages/404.astro        noindex, real 404 on Netlify
   pages/sitemap.xml.ts   generated from content
   pages/llms.txt.ts      plain-text profile for AI assistants, generated from content
-scripts/                 one-off asset generators (need `npm i --no-save @huggingface/transformers`)
-  face.mjs               smile.webp -> face.webp (MODNet cutout) + face-depth.webp (Depth Anything V2)
-  ascii.mjs              standing.webp -> src/data/ascii.ts
+scripts/                 one-off asset generators (install their tools temporarily, delete afterwards)
+  avatar_frames.py       two avatar keyframes -> src/assets/avatar/f00..f23.webp (OpenCV, see header)
+  ascii.mjs              standing.webp -> src/data/ascii.ts (`npm i --no-save @huggingface/transformers`)
 public/                  favicon, resume PDF, robots.txt
 _old-site-backup/        previous version of src/, safe to delete
 ```
@@ -73,8 +74,6 @@ _old-site-backup/        previous version of src/, safe to delete
 - `data-words` paragraph words go from muted to ink as you scroll (colour, so contrast always passes).
 - `data-reveal` fade/slide in on scroll.
 - `data-count="10"` number counts up.
-- `data-magnetic` element pulls toward the cursor.
-- `data-cursor="Visit"` custom cursor shows that label.
 - `data-scramble` (nav) / `data-scramble-in` (code) text decodes.
 - `data-type` terminal lines type in.
 - `data-track="event_name"` pushes a GA event through GTM on click.

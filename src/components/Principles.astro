@@ -1,46 +1,65 @@
 ---
+// Layout from the original site (four cards, first one highlighted, fill rises on hover), in today's type and colour
+import Icon from './Icon.astro';
 import { principles } from '../data/content';
 ---
-<section class="section ink" id="principles" aria-labelledby="principles-title">
+<section class="section band" id="principles" aria-labelledby="principles-title">
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="label"><b>[04]</b> How I build</span>
+        <span class="label"><b>[05]</b> How I build</span>
         <h2 class="h2" id="principles-title" data-split>The details I <span class="hl">sweat.</span></h2>
       </div>
-      <p class="aside">Small businesses can't afford a wrong invoice or a leaked record. Four rules in every system I ship.</p>
+      <p class="aside">Small businesses can't afford a wrong invoice or a leaked record. These four rules show up in every system I ship.</p>
     </div>
-    <ol class="rules">
+    <ul class="grid">
       {principles.map((p, i) => (
-        <li class="rule" data-reveal>
-          <span class="n mono">0{i + 1}</span>
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </div>
-          <code class="mono" data-scramble-in>{p.code}</code>
+        <li class:list={['p', { hot: i === 0 }]} data-reveal>
+          <Icon name={p.icon} class="ic" />
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>
 
 <style>
-  .ink { background: var(--ink); color: var(--on-ink); }
-  .ink .label, .ink .aside { color: var(--on-ink-2); }
-  .hl { color: var(--coral); }
-  .ink .label :global(b) { color: var(--coral); } /* full coral is 6:1 on ink */
-  .rules { border-top: 1px solid rgb(244 243 239 / 0.16); }
-  .rule {
-    display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center;
-    padding-block: clamp(24px, 3.2vw, 40px); border-bottom: 1px solid rgb(244 243 239 / 0.16);
+  .hl { color: var(--red); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+  .p {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: var(--s5) var(--s5) var(--s6); min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3);
+    position: relative; overflow: hidden; isolation: isolate;
+    transition: border-color 0.6s var(--ease), box-shadow 0.6s var(--ease), transform 0.6s var(--ease);
   }
-  .n { color: var(--coral); font-size: var(--fs-label); }
-  h3 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); letter-spacing: -0.045em; }
-  .rule p { color: var(--on-ink-2); margin-top: 8px; font-size: var(--fs-small); }
-  code { justify-self: end; font-size: clamp(0.78rem, 0.7rem + 0.3vw, 0.95rem); color: #b9bcff; background: rgb(244 243 239 / 0.06); border: 1px solid rgb(244 243 239 / 0.12); padding: 10px 14px; border-radius: 8px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-  @media (max-width: 860px) {
-    .rule { grid-template-columns: 40px 1fr; }
-    code { grid-column: 2; justify-self: start; white-space: normal; }
+  /* Ink fill rises from the bottom instead of the colour snapping */
+  .p::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink);
+    transform: scaleY(0); transform-origin: bottom; transition: transform 0.8s var(--ease);
+  }
+  .p :global(.ic) { width: 28px; height: 28px; color: var(--red); position: absolute; top: var(--s5); left: var(--s5); transition: color 0.6s var(--ease), transform 0.8s var(--ease); }
+  .p h3 { font-size: clamp(1.4rem, 1.8vw, 1.75rem); letter-spacing: -0.04em; max-width: 9ch; transition: color 0.6s var(--ease); }
+  .p p { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; transition: color 0.6s var(--ease); }
+
+  /* Active = the first card by default, or whichever card is hovered */
+  .p.hot, .p:hover { border-color: var(--ink); box-shadow: 0 30px 60px -36px rgb(13 13 15 / 0.5); }
+  .p.hot::before, .p:hover::before { transform: scaleY(1); }
+  .p.hot h3, .p:hover h3 { color: var(--on-ink); }
+  .p.hot p, .p:hover p { color: var(--on-ink-2); }
+  .p.hot :global(.ic), .p:hover :global(.ic) { color: var(--red-2); transform: translateY(-2px); }
+  .p:hover { transform: translateY(-4px); }
+
+  .grid:has(.p:hover) .p.hot:not(:hover) { border-color: var(--line); box-shadow: none; }
+  .grid:has(.p:hover) .p.hot:not(:hover)::before { transform: scaleY(0); transform-origin: top; }
+  .grid:has(.p:hover) .p.hot:not(:hover) h3 { color: var(--ink); }
+  .grid:has(.p:hover) .p.hot:not(:hover) p { color: var(--muted); }
+  .grid:has(.p:hover) .p.hot:not(:hover) :global(.ic) { color: var(--red); transform: none; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) {
+    .grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .grid::-webkit-scrollbar { display: none; }
+    .p { scroll-snap-align: start; min-height: 230px; }
   }
 </style>

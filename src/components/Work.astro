@@ -1,98 +1,127 @@
 ---
+// Section 03: six featured builds (four link to case studies), then the Astro and React websites.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { featured, caseStudies } from '../data/content';
+import { featured, caseStudies, showcase } from '../data/content';
 const flow = caseStudies.find((c) => c.flow)?.flow ?? [];
-const total = String(featured.length).padStart(2, '0');
 ---
-<section class="work" id="work" aria-labelledby="work-title">
-  <div class="stage" data-cascade>
-    <div class="wrap frame">
-      <div class="corner mono">
-        <span class="label"><b>[01]</b> Selected work</span>
-        <span class="count" aria-hidden="true"><span data-cascade-count>01</span> / {total}</span>
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="label"><b>[03]</b> Selected work</span>
+        <h2 class="h2" id="work-title" data-split>Six builds, <span class="soft">shipped and live.</span></h2>
       </div>
-
-      <h2 class="title" id="work-title" data-split>Six builds, <span class="soft">shipped and live.</span></h2>
-
-      <ol class="deck" data-cascade-deck>
-        {featured.map((f) => (
-          <li class="card">
-            <article>
-              <header class="top">
-                <span class="num">{f.index}</span>
-                <span class="kind mono">{f.kind}</span>
-              </header>
-              <a class="shot" href={f.href ?? f.live} target={f.href ? undefined : '_blank'} rel={f.href ? undefined : 'noopener noreferrer'} data-cursor={f.href ? 'Read' : 'Visit'} tabindex="-1" aria-hidden="true">
-                {f.image ? (
-                  <Image src={f.image} alt="" width={720} height={450} fit="cover" position="top" format="webp" quality={70} loading="lazy" />
-                ) : (
-                  <ol class="flow mono">{flow.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
-                )}
-              </a>
-              <div class="body">
-                <h3>{f.name}</h3>
-                <p>{f.text}</p>
-                <div class="links">
-                  {f.href && <a href={f.href} class="ulink">Case study <Icon name="ArrowRight" /></a>}
-                  {f.live && <a href={f.live} target="_blank" rel="noopener noreferrer" class="ulink muted" data-track="live_project_click">Live <Icon name="ArrowUpRight" /><span class="sr-only"> {f.name} (opens in a new tab)</span></a>}
-                </div>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ol>
+      <p class="aside">Four engineering case studies (CRM, POS, ERP, AI), plus a WordPress and a Shopify build.</p>
     </div>
+
+    <ol class="grid">
+      {featured.map((f) => (
+        <li data-reveal>
+          <article class="card">
+            <header class="top">
+              <span class="num">{f.index}</span>
+              <span class="kind mono">{f.kind}</span>
+            </header>
+            <a class="shot" href={f.href ?? f.live} target={f.href ? undefined : '_blank'} rel={f.href ? undefined : 'noopener noreferrer'} tabindex="-1" aria-hidden="true">
+              {f.image ? (
+                <Image src={f.image} alt="" width={720} height={450} fit="cover" position="top" format="webp" quality={70} loading="lazy" />
+              ) : (
+                <ol class="flow mono">{flow.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+              )}
+            </a>
+            <div class="body">
+              <h3>{f.name}</h3>
+              <p>{f.text}</p>
+              <div class="links">
+                {f.href && <a href={f.href} class="ulink">Case study <Icon name="ArrowRight" /></a>}
+                {f.live && <a href={f.live} target="_blank" rel="noopener noreferrer" class="ulink muted" data-track="live_project_click">Live <Icon name="ArrowUpRight" /><span class="sr-only"> {f.name} (opens in a new tab)</span></a>}
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <!-- The Astro and React websites. Hover pans down the full-page screenshot. -->
+  <div class="wrap sites">
+    <div class="sites-head">
+      <span class="label"><b>Web</b> Astro &amp; React websites</span>
+      <h3 class="sites-title" data-split>Fast sites, <span class="soft">live for real clients.</span></h3>
+    </div>
+    <ul class="site-grid">
+      {showcase.map((s) => (
+        <li data-reveal>
+          <a href={s.url} target="_blank" rel="noopener noreferrer" class="site" data-track="live_site_click">
+            <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="mono">{new URL(s.url).host.replace('www.', '')}</span></span>
+            <span class="view"><Image src={s.image} alt={`${s.name} website, built with ${s.tech}`} width={640} format="webp" quality={72} loading="lazy" /></span>
+            <span class="meta"><b>{s.name}</b><span class="tech mono">{s.tech}</span><Icon name="ArrowUpRight" /></span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .work { padding-block: var(--section) 0; }
-  .frame { position: relative; }
-  .corner { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); margin-bottom: var(--s5); }
-  .count { font-size: var(--fs-label); color: var(--muted); letter-spacing: 0.06em; }
-  .count span { color: var(--ink); }
-  .title { font-size: var(--fs-h2); max-width: 12ch; margin-bottom: var(--s7); }
   .soft { color: var(--muted); }
 
-  /* Mobile / tablet: native swipe rail */
-  .deck {
-    display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 420px); gap: var(--s4);
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-    margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s4); scroll-padding-inline: var(--gutter);
-  }
-  .deck::-webkit-scrollbar { display: none; }
-  .card { scroll-snap-align: start; }
-  article {
-    height: 100%; background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius);
+  /* Six builds: 3 columns desktop, 2 tablet, swipe rail on phones */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+  .grid > li { display: flex; }
+  .card {
+    width: 100%; background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius);
     padding: var(--s4); display: flex; flex-direction: column; gap: var(--s4);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
   }
+  .card:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 24px 48px -28px rgb(13 13 15 / 0.45); }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s3); }
-  .num { font-size: clamp(2.4rem, 3.4vw, 3.2rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.85; color: var(--coral); font-variant-numeric: tabular-nums; }
+  .num { font-size: clamp(2.2rem, 3vw, 2.8rem); font-weight: 700; letter-spacing: -0.06em; line-height: 0.85; font-variant-numeric: tabular-nums;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kind { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); text-align: right; padding-top: 4px; }
   .shot { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); }
   .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.9s var(--ease); }
-  .shot:hover :global(img) { transform: scale(1.04); }
+  .card:hover .shot :global(img) { transform: scale(1.04); }
   .flow { height: 100%; display: grid; align-content: center; gap: 4px; padding: var(--s4); background: var(--ink); color: var(--on-ink); font-size: 0.75rem; }
   .flow li { display: flex; gap: 10px; }
-  .flow span { color: var(--coral); }
-  .body h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); letter-spacing: -0.04em; text-transform: uppercase; }
-  .body p { color: var(--ink-2); font-size: var(--fs-small); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .links { display: flex; gap: var(--s5); margin-top: var(--s3); font-size: var(--fs-small); font-weight: 500; }
-  .links a { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); }
+  .flow span { color: var(--red-2); }
+  .body { display: flex; flex-direction: column; flex: 1; }
+  .body h3 { font-size: clamp(1.3rem, 1.7vw, 1.6rem); letter-spacing: -0.04em; text-transform: uppercase; }
+  .body p { color: var(--ink-2); font-size: var(--fs-small); margin-top: 6px; }
+  .links { display: flex; gap: var(--s5); margin-top: auto; padding-top: var(--s4); font-size: var(--fs-small); font-weight: 500; }
+  .links a { display: inline-flex; align-items: center; gap: 4px; color: var(--red); }
   .links a.muted { color: var(--ink-2); }
   .links :global(svg) { width: 15px; height: 15px; }
 
-  /* Desktop: the stage pins and cards land on a diagonal, top-left to bottom-right (positions from motion.ts).
-     Title sits in the free bottom-left corner, label + counter in the free top-right. */
-  @media (min-width: 1024px) and (min-height: 700px) {
-    .work { padding-top: 0; }
-    .stage { height: 100svh; }
-    .frame { height: 100%; padding-top: 92px; padding-bottom: 32px; display: flex; flex-direction: column; }
-    .corner { position: absolute; top: 92px; right: var(--gutter); width: 40%; z-index: 0; margin: 0; }
-    .title { position: absolute; left: var(--gutter); bottom: 32px; margin: 0; z-index: 0; font-size: clamp(2.6rem, 4.6vw, 4.6rem); max-width: 9ch; }
-    .deck { position: relative; flex: 1; display: block; overflow: visible; margin: 0; padding: 0; z-index: 1; }
-    .card { position: absolute; left: 0; top: 0; width: clamp(340px, 30vw, 440px); will-change: transform; }
-    article { box-shadow: 0 1px 0 var(--line), 0 30px 60px -36px rgb(13 13 15 / 0.45); }
+  /* Astro & React websites */
+  .sites { padding-top: var(--s9); }
+  .sites-head { display: grid; gap: var(--s4); margin-bottom: var(--s7); }
+  .sites-title { font-size: clamp(1.8rem, 3.4vw, 3rem); max-width: 18ch; }
+  .site-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); }
+  .site { display: block; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--card);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease); }
+  .site:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 24px 48px -28px rgb(13 13 15 / 0.45); }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+  .chrome i:first-child { background: var(--red); }
+  .chrome .mono { margin-left: 8px; font-size: 0.68rem; color: var(--muted); }
+  .view { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); }
+  /* Micro-interaction: the screenshot scrolls slowly to the bottom of the page on hover, back on leave */
+  .view :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; transition: object-position 3.2s cubic-bezier(0.45, 0, 0.2, 1); }
+  .site:hover .view :global(img) { object-position: 50% 100%; }
+  .meta { display: flex; align-items: center; gap: var(--s3); padding: var(--s4); }
+  .meta b { font-weight: 500; letter-spacing: -0.02em; flex: 1; }
+  .tech { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); background: var(--red-soft); padding: 3px 8px; border-radius: 999px; }
+  .meta :global(svg) { width: 17px; height: 17px; transition: transform 0.35s var(--ease); }
+  .site:hover .meta :global(svg) { transform: rotate(45deg); }
+
+  @media (max-width: 1000px) { .grid, .site-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .grid, .site-grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--s4); scroll-padding-inline: var(--gutter); }
+    .grid::-webkit-scrollbar, .site-grid::-webkit-scrollbar { display: none; }
+    .grid > li, .site-grid li { scroll-snap-align: start; }
   }
 </style>

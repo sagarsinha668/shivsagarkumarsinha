@@ -1,13 +1,13 @@
 // All interaction and animation. One clock: gsap.ticker drives Lenis, ScrollTrigger, the hero WebGL,
 // the marquee and the About shader, so nothing runs its own requestAnimationFrame and frames never fight.
 // Attribute contract (documented in AGENTS.md): data-split, data-words, data-reveal, data-count,
-// data-magnetic, data-cursor, data-scramble, data-scramble-in, data-type.
+// data-scramble, data-scramble-in, data-type.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
 import Lenis from 'lenis';
-import { initFace } from './face';
+import { initAvatar } from './avatar';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
 
@@ -83,16 +83,16 @@ $$('[data-copy]').forEach((btn) =>
   }),
 );
 
-/* ---------- Hero: 3D face ----------
-   The photo is painted at once (it is the LCP image). WebGL starts on the first sign of a real visitor
-   (pointer, touch, scroll, key), so page load stays free of GPU/shader work. At rest the 3D frame equals
-   the photo, so the swap is invisible. */
-const faceFig = $('[data-face]');
-if (faceFig) {
+/* ---------- Hero: cursor-scrubbed avatar ----------
+   The rest frame is painted at once (it is the LCP image). The other 23 frames load on the first sign of
+   a real visitor (pointer, touch, scroll, key), so page load stays light. The canvas starts on the same
+   rest frame, so the swap is invisible; if loading fails the still image simply stays. */
+const avatarFig = $('[data-avatar]');
+if (avatarFig) {
   const intents = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'scroll'];
   const start = () => {
     intents.forEach((t) => removeEventListener(t, start));
-    initFace(faceFig, reduce).catch(() => faceFig.classList.add('no-gl'));
+    initAvatar(avatarFig, reduce).catch(() => {});
   };
   intents.forEach((t) => addEventListener(t, start, { passive: true, once: true }));
 }
@@ -104,7 +104,7 @@ const tasks: (() => void)[] = [];
 const yieldNow = () => new Promise<void>((r) => setTimeout(r, 0));
 if (!reduce) {
 
-  // Work: pinned stage, cards 01-06 land one by one on a diagonal. Created first so later triggers
+  // Process (section 02): pinned stage, cards 01-06 land one by one on a diagonal. Created first so later triggers
   // measure the page with the pin spacer already in place.
   const stage = $('[data-cascade]');
   const deck = $('[data-cascade-deck]');
@@ -112,7 +112,7 @@ if (!reduce) {
     const cards = $$('.card', deck);
     const count = $('[data-cascade-count]');
     const n = cards.length;
-    gsap.matchMedia().add('(min-width: 1024px) and (min-height: 700px)', () => {
+    gsap.matchMedia().add('(min-width: 1024px) and (min-height: 560px)', () => {
       const slot = (i: number) => ({
         x: (Math.max(0, deck.clientWidth - cards[0].offsetWidth) / (n - 1)) * i,
         y: (Math.max(0, deck.clientHeight - cards[0].offsetHeight) / (n - 1)) * i,
@@ -238,33 +238,6 @@ if (ashFrame && !reduce) {
 
 /* ---------- Pointer micro-interactions (mouse only) ---------- */
 if (fine && !reduce) {
-  // Cursor: dot that grows on links and shows a label on [data-cursor]
-  const cursor = $('.cursor');
-  const dot = $('.cursor span');
-  if (cursor && dot) {
-    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.3, ease: 'power3' });
-    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.3, ease: 'power3' });
-    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
-    document.addEventListener('pointerover', (e) => {
-      const t = (e.target as Element).closest<HTMLElement>('a, button, summary, [data-cursor]');
-      cursor.classList.toggle('is-label', !!t?.dataset.cursor);
-      cursor.classList.toggle('is-link', !!t && !t.dataset.cursor);
-      dot.textContent = t?.dataset.cursor ?? '';
-    });
-  }
-
-  // Magnetic buttons: small pull toward the pointer, springs back on leave
-  $$('[data-magnetic]').forEach((el) => {
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.4)' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.4)' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - r.left - r.width / 2) * 0.22);
-      yTo((e.clientY - r.top - r.height / 2) * 0.3);
-    });
-    el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-  });
-
   // Nav: labels decode on hover
   $$('[data-scramble]').forEach((a) => {
     const t = $('[data-scramble-text]', a);

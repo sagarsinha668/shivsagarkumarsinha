@@ -6,8 +6,8 @@ change one here, change it there. Light theme only.
 
 ## 1. The idea
 
-An engineer's notebook: paper, ink and one electric blue for action, with a coral accent taken
-from Shiv Sagar's own shirt in his photos. Developer vibe without going dark: mono labels,
+An engineer's notebook: paper, ink and one crimson (#C7001F) for action and personality, the same
+red as the avatar's background. Developer vibe without going dark: mono labels,
 blueprint column lines, ASCII and code details, numbered sections like a spec.
 
 **Positioning line:** I build the software small businesses run on.
@@ -15,8 +15,8 @@ blueprint column lines, ASCII and code details, numbered sections like a spec.
 
 ## 2. Mark
 
-`>_` prompt in a rounded ink square, the underscore in coral (`public/favicon.svg`).
-Wordmark: `shiv.sagar_` in Geist Mono with a blinking coral caret.
+`>_` prompt in a rounded ink square, the underscore in red (`public/favicon.svg`).
+Wordmark: `shiv.sagar_` in Geist Mono with a blinking red caret.
 
 ## 3. Colour
 
@@ -28,12 +28,14 @@ Wordmark: `shiv.sagar_` in Geist Mono with a blinking coral caret.
 | `--ink` | `#0D0D0F` | Headings, body, dark bands |
 | `--ink-2` | `#3B3B42` | Paragraphs |
 | `--muted` | `#66666E` | Labels, meta (5.1:1) |
-| `--blue` | `#2934FF` | Action: links, focus, primary hover (6.2:1) |
-| `--coral` | `#FF5A36` | Personal accent, large only: numbers, dots, one word |
-| `--coral-ink` | `#B8361A` | Coral for small text (≥4.9:1) |
+| `--red` | `#C7001F` | The one accent (owner's pick): action, links, focus, numbers, highlights (5.5:1 on paper) |
+| `--red-2` | `#FF3B4F` | Bright end of the gradient; red text on ink |
+| `--red-deep` | `#8E0016` | Dark end of the gradient |
+| `--red-soft` | `#FBE5E8` | Tinted chips |
+| `--grad` | deep → red → bright | Primary button hover, process numbers and rail |
 
-Rules: blue means "you can act". Coral is personality, never a link. One dark band per page
-(How I build) plus the footer.
+Rules: no blue anywhere (owner decision, Nov 2026). Red is the only accent and matches the avatar's
+background. Ink fills for highlighted cards (How I build) and the footer.
 
 ## 4. Typography
 
@@ -59,15 +61,16 @@ Motion explains, it never decorates for its own sake. One clock (`gsap.ticker`) 
 |---|---|
 | Scroll | Lenis, lerp 0.1 |
 | Hero name | CSS rise from a mask at first paint |
-| Hero face | Real photo → 3D head (depth map + cutout), turns toward the cursor around the neck; idle sway on touch |
-| Work | Pinned stage; cards 01–06 land on a diagonal, top-left → bottom-right (desktop); swipe rail (mobile) |
+| Hero avatar | 47 frames of a 3D felt-avatar turn (left → camera → right), scrubbed by cursor x; mid-screen faces the visitor; slow sway when idle or on touch; scroll is the same input as the cursor (down = turn left, up = right); neighbouring frames blend by position |
+| Process | Pinned stage; six step cards 01–06 land on a diagonal (desktop); 2-column grid (tablet); single column (mobile) |
+| Work | Six project cards in a 3/2/swipe grid; Astro & React sites below, screenshot pans on hover |
 | About photo | Code glyphs → photo; at section end the photo becomes ASCII and blows away as dust |
 | Headings | Lines rise from a mask on enter |
 | Story text | Words go muted → ink as you read |
 | Code / nav | Text decodes (ScrambleText) |
 | Stack | Terminal types itself in |
 | Marquee | Drifts; speeds up and flips with scroll velocity |
-| Micro | Magnetic buttons, labelled cursor, wipe-fill buttons, row hovers, screenshot preview follows cursor |
+| Micro | Magnetic buttons (native cursor, no custom circle), wipe-fill buttons, row hovers, screenshot preview follows cursor |
 
 Always honour `prefers-reduced-motion`: no smooth scroll, no scroll animations, content visible.
 

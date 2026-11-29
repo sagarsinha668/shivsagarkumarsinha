@@ -1,12 +1,13 @@
 ---
+import Icon from './Icon.astro';
 import { experience, person } from '../data/content';
 ---
 <section class="section" id="experience" aria-labelledby="exp-title">
   <div class="wrap grid">
     <div class="side">
-      <span class="label"><b>[05]</b> Experience</span>
+      <span class="label"><b>[06]</b> Experience</span>
       <h2 class="h2" id="exp-title" data-split>Where I've <span class="soft">built.</span></h2>
-      <a href={person.resume} class="btn btn-line" target="_blank" rel="noopener" data-track="resume_download">Full résumé (PDF)</a>
+      <a href={person.resume} class="btn btn-ink btn-mono" target="_blank" rel="noopener" data-track="resume_download"><Icon name="Download" />Download resume (PDF)</a>
     </div>
     <div class="timeline" data-timeline>
       <span class="rail" aria-hidden="true"><span data-timeline-fill></span></span>
@@ -32,13 +33,13 @@ import { experience, person } from '../data/content';
   .soft { color: var(--muted); }
   .timeline { position: relative; padding-left: var(--s7); }
   .rail { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--line-2); }
-  .rail span { position: absolute; inset: 0; background: var(--blue); transform: scaleY(0); transform-origin: top; }
+  .rail span { position: absolute; inset: 0; background: var(--red); transform: scaleY(0); transform-origin: top; }
   .item { position: relative; padding-bottom: var(--s8); }
   .item::before { content: ''; position: absolute; left: calc(-1 * var(--s7) + 2px); top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-  .item:first-of-type::before { background: var(--coral); border-color: var(--coral); }
+  .item:first-of-type::before { background: var(--red); border-color: var(--red); }
   .when { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .item h3 { font-size: var(--fs-h3); margin-top: var(--s3); letter-spacing: -0.035em; }
-  .org { color: var(--blue); font-weight: 500; margin-top: 4px; }
+  .org { color: var(--red); font-weight: 500; margin-top: 4px; }
   .text { color: var(--ink-2); margin-top: var(--s3); max-width: 52ch; }
   .points { margin-top: var(--s3); display: grid; gap: 6px; color: var(--ink-2); font-size: var(--fs-small); }
   .points li { padding-left: 18px; position: relative; }

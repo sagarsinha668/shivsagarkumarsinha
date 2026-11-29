@@ -9,10 +9,12 @@
   --muted: #66666e;      /* labels, meta (5.3:1) */
   --line: rgb(13 13 15 / 0.1);
   --line-2: rgb(13 13 15 / 0.2);
-  --blue: #2934ff;       /* action, links, focus (6.9:1) */
-  --blue-soft: #e4e5ff;
-  --coral: #ff5a36;      /* personal accent from the shirt: numbers, dots, large text only */
-  --coral-ink: #b8361a;  /* coral for small text on paper and bands (>= 4.9:1) */
+  /* Accent: one crimson family (owner's pick, #c7001f) - action, links, focus, numbers, highlights */
+  --red: #c7001f;        /* 6:1 on paper: fine for small text */
+  --red-2: #ff3b4f;      /* bright end: gradients, and text on ink */
+  --red-deep: #8e0016;
+  --red-soft: #fbe5e8;
+  --grad: linear-gradient(120deg, var(--red-deep) 0%, var(--red) 45%, var(--red-2) 100%);
   --on-ink: #f4f3ef;
   --on-ink-2: #a9a9b2;
 
@@ -29,7 +31,7 @@
 
   /* Space (4px base) */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  --section: clamp(96px, 13vw, 184px);
+  --section: clamp(64px, 8vw, 120px); /* every section's top and bottom padding, so all gaps match */
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1360px;
   --radius: 18px;
@@ -62,8 +64,8 @@ a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
-::selection { background: var(--blue); color: #fff; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: var(--ink); color: var(--paper); padding: 10px 16px; font-family: var(--mono); font-size: var(--fs-label); }
 .skip:focus { left: 8px; }
@@ -79,7 +81,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; 
   font-family: var(--mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--muted); display: inline-flex; gap: 10px; align-items: center;
 }
-.label b { color: var(--coral-ink); font-weight: 500; }
+.label b { color: var(--red); font-weight: 500; }
 .h2 { font-size: var(--fs-h2); margin-top: var(--s5); max-width: 14ch; }
 .h2 .soft { color: var(--muted); }
 .lead { font-size: var(--fs-lead); color: var(--ink-2); line-height: 1.5; letter-spacing: -0.01em; max-width: 40ch; }
@@ -96,19 +98,26 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; 
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: var(--h); padding-inline: 24px; border-radius: 999px;
   font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
-  border: 1px solid transparent; position: relative; overflow: hidden; isolation: isolate;
-  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+  border: 1px solid transparent;
+  /* Clean micro-interaction: colour + 1px lift + soft shadow on hover, a small press on click. Nothing wobbles. */
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
 }
-.btn svg { width: 17px; height: 17px; transition: transform 0.4s var(--ease); }
+.btn svg { width: 17px; height: 17px; transition: transform 0.25s var(--ease); }
+.btn:hover { transform: translateY(-1px); }
 .btn:hover svg { transform: translate(2px, -2px); }
-/* Fill wipes up from the bottom on hover */
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: translateY(101%); transition: transform 0.5s var(--ease); border-radius: inherit; }
-.btn:hover::before { transform: none; }
-.btn-ink { background: var(--ink); color: var(--paper); }
-.btn-ink::before { background: var(--blue); }
-.btn-line { border-color: var(--line-2); color: var(--ink); }
-.btn-line::before { background: var(--ink); }
-.btn-line:hover { color: var(--paper); border-color: var(--ink); }
+.btn:active { transform: translateY(0) scale(0.98); transition-duration: 0.08s; }
+.btn-ink { background: var(--ink); color: var(--paper); position: relative; isolation: isolate; }
+/* Gradient fades in (a gradient can't transition as a background, so it sits on a layer) */
+.btn-ink::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--grad); opacity: 0; transition: opacity 0.25s var(--ease); }
+.btn-ink:hover { box-shadow: 0 10px 24px -12px rgb(199 0 31 / 0.65); }
+.btn-ink:hover::after { opacity: 1; }
+.btn-line { border-color: var(--line-2); color: var(--ink); background: var(--card); }
+.btn-line:hover { border-color: var(--ink); box-shadow: 0 10px 24px -14px rgb(13 13 15 / 0.35); }
+
+/* Mono uppercase button: utility actions like Call / Resume, same voice as the nav */
+.btn-mono { gap: 8px; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.btn-mono svg { width: 14px; height: 14px; }
 
 .chip {
   display: inline-flex; align-items: center; height: 28px; padding-inline: 10px; border-radius: 6px;
