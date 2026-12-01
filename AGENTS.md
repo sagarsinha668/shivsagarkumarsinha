@@ -58,7 +58,8 @@ src/
   scripts/avatar.ts      hero avatar: 47 video frames; one target from cursor x + scroll (down = left), position-blended frames, idle sway
   data/avatar.ts         the frame list and the rest frame
   scripts/ash.ts         About photo: glyphs -> photo -> ASCII dust (three.js, lazy)
-  layouts/Base.astro     <head>: per-page SEO, canonical, OG/Twitter, JSON-LD graph, fonts, GTM, click tracking
+  layouts/Base.astro     <head>: per-page title, description, keywords, canonical, OG/Twitter (share image per page:
+                         case studies use their screenshot), JSON-LD graph, fonts, GTM, click tracking
   components/            one file per section
   pages/index.astro      homepage section order + FAQPage JSON-LD + LCP preload
   pages/projects/[slug].astro  case studies (CreativeWork + BreadcrumbList JSON-LD)

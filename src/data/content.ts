@@ -40,9 +40,15 @@ export const person = {
 };
 
 export const seo = {
-  title: 'Shiv Sagar Kumar Sinha | Full-Stack Software Developer',
+  title: 'Shiv Sagar Kumar Sinha | MERN Full Stack Developer, New Delhi',
   description:
-    'Shiv Sagar Kumar Sinha is a full-stack software developer in New Delhi building React apps, Node.js backends, ERP/CRM/POS systems, SaaS products and AI-powered software.',
+    'MERN full stack developer in New Delhi building React and Node.js web apps, CRM, ERP and POS systems, plus Shopify and WordPress sites.',
+  // <meta name="keywords"> on the homepage (case studies use their own list)
+  keywords: [
+    'Shiv Sagar Kumar Sinha', 'MERN stack developer', 'Full stack developer', 'Full stack developer New Delhi',
+    'React developer', 'Node.js developer', 'TypeScript developer', 'MongoDB', 'CRM development', 'ERP development',
+    'POS software development', 'Shopify developer', 'WordPress developer', 'Astro developer', 'Software developer portfolio',
+  ],
   knowsAbout: [
     'Full-Stack Development', 'React', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL',
     'Supabase', 'REST API Development', 'ERP Development', 'CRM Development', 'POS Systems', 'SaaS Development',
@@ -118,10 +124,10 @@ export const caseStudies: CaseStudy[] = [
     index: '01',
     name: 'Ayurvishwa CRM',
     title: 'Ayurvishwa CRM: a clinic management system',
-    seoTitle: 'Ayurvishwa CRM Case Study | Clinic Management Software | Shiv Sagar',
+    seoTitle: 'Ayurvishwa CRM Case Study: MERN Clinic Software | Shiv Sagar',
     seoDescription:
-      'How I built a clinic management system with React 19, TypeScript, Express 5 and MongoDB: double-booking prevention with optimistic locking, five role-based dashboards and live analytics.',
-    keywords: ['Clinic management system', 'Healthcare software', 'React', 'Node.js', 'MongoDB', 'Optimistic locking'],
+      'Clinic management CRM built with React 19, Node.js, Express 5 and MongoDB: no double bookings, five role-based dashboards and real-time metrics.',
+    keywords: ['Clinic management system', 'Healthcare CRM', 'MERN stack case study', 'React', 'Node.js', 'Express', 'MongoDB', 'Optimistic locking', 'Role-based access control'],
     kind: 'CRM · Clinic management',
     industry: 'Healthcare',
     summary: 'Appointments, staff and patient records for an Ayurvedic clinic group, with a booking engine that cannot double-book.',
@@ -173,10 +179,10 @@ export const caseStudies: CaseStudy[] = [
     index: '02',
     name: 'Namo Laundry',
     title: 'Namo Laundry: a franchise POS and CRM',
-    seoTitle: 'Laundry POS & CRM Case Study | Namo Laundry | Shiv Sagar',
+    seoTitle: 'Namo Laundry: Laundry POS & CRM Case Study | Shiv Sagar',
     seoDescription:
-      'A multi-store laundry POS and CRM in React, TypeScript, Node.js and MongoDB: integer-paise billing, gapless GST invoices, idempotent payments, barcode garment tracking and WhatsApp alerts.',
-    keywords: ['Laundry POS software', 'Retail POS', 'CRM', 'Idempotency', 'Node.js', 'MongoDB'],
+      'Multi-store laundry POS and CRM in React, TypeScript, Node.js and MongoDB: exact GST billing, gapless invoices, retry-safe payments, garment tracking.',
+    keywords: ['Laundry POS software', 'Laundry management system', 'Retail POS', 'CRM development', 'GST billing software', 'React', 'TypeScript', 'Node.js', 'MongoDB', 'Idempotent payments'],
     kind: 'POS · Franchise CRM',
     industry: 'Retail services',
     summary: 'Billing, garment tracking and customer updates for every store of a laundry franchise.',
@@ -242,10 +248,10 @@ export const caseStudies: CaseStudy[] = [
     index: '03',
     name: 'SuitUP',
     title: 'SuitUP: an ERP for a tailoring workshop',
-    seoTitle: 'SuitUP ERP Case Study | Tailoring Workshop ERP | Shiv Sagar',
+    seoTitle: 'SuitUP: Tailoring Workshop ERP Case Study | Shiv Sagar',
     seoDescription:
-      'A tailoring workshop ERP on React 19, Supabase and PostgreSQL: Row-Level Security across 10+ entities, atomic PL/pgSQL order numbers and Canvas compression that cut fabric photos by about 75%.',
-    keywords: ['ERP development', 'Tailoring ERP', 'Supabase', 'PostgreSQL Row-Level Security', 'PL/pgSQL'],
+      'Tailoring workshop ERP built with React 19, Supabase and PostgreSQL: Row-Level Security on 10+ entities, duplicate-free order numbers, 75% smaller photos.',
+    keywords: ['ERP development', 'Tailoring ERP', 'Boutique management software', 'React', 'Supabase', 'PostgreSQL', 'Row-Level Security', 'PL/pgSQL'],
     kind: 'ERP · Tailoring workshop',
     industry: 'Fashion & tailoring',
     summary: 'Orders, customers, measurements and fabric photos for a tailoring workshop, secured inside PostgreSQL.',

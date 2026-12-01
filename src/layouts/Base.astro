@@ -12,12 +12,17 @@ interface Props {
   /** schema.org type of the page itself */
   pageType?: 'ProfilePage' | 'WebPage';
   noindex?: boolean;
+  /** <meta name="keywords">; the person's name is added */
+  keywords?: string[];
+  /** Share image (Open Graph / Twitter); defaults to the portrait */
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
-const { title, description, graph = [], pageType = 'WebPage', noindex = false } = Astro.props;
+const { title, description, graph = [], pageType = 'WebPage', noindex = false, keywords, image, imageAlt = person.brand } = Astro.props;
 
 const site = Astro.site!.href; // trailing slash
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = await getImage({ src: photo, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
+const og = await getImage({ src: image ?? photo, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: image ? 72 : 80 });
 const avatar = await getImage({ src: photo, width: 800, height: 800, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
 const ogUrl = new URL(og.src, Astro.site).href;
 
@@ -77,7 +82,8 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {keywords && <meta name="keywords" content={[...new Set([...keywords, person.name])].join(', ')} />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <meta name="author" content={person.name} />
     <meta name="theme-color" content="#f4f3ef" />
@@ -95,11 +101,13 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={person.brand} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <slot name="head" />
     <Font cssVariable="--font-sans" preload />

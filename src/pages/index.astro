@@ -24,7 +24,7 @@ const faqLd = {
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base title={seo.title} description={seo.description} pageType="ProfilePage" graph={[faqLd]}>
+<Base title={seo.title} description={seo.description} keywords={seo.keywords} pageType="ProfilePage" graph={[faqLd]}>
   <link slot="head" rel="preload" as="image" imagesrcset={faceImg.srcSet.attribute} imagesizes={faceSizes} fetchpriority="high" />
   <Nav />
   <main id="main">
