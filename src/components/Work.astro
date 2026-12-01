@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { projectGroups, person } from '../data/content';
 const host = (u?: string) => (u ? new URL(u).host.replace('www.', '') : 'private system');
-const tones = ['light', 'cyan', 'ink']; // card 2 (Namo Laundry) is light cyan, owner request
+const tones = ['light', 'cyan', 'ink']; // card 2 (Laundrify) is light cyan, owner request
 const FRAME = 10 / 16; // .view height / width
 // Hover scroll: travel = the part of the screenshot below the frame; time grows with page length
 const slide = (img?: { width: number; height: number }) => {

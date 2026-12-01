@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://shivsagarkumarsinha.netlify.app/sitemap.xml
+Sitemap: https://shivsagarkumarsinha.vercel.app/sitemap.xml

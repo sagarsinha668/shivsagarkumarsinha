@@ -14,7 +14,7 @@
   --red-2: #ff3b4f;      /* bright end: gradients, and text on ink */
   --red-deep: #8e0016;
   --red-soft: #fbe5e8;
-  --cyan: #20d5fe;       /* Namo Laundry card only, owner request */
+  --cyan: #20d5fe;       /* Laundrify card only, owner request */
   --cyan-soft: #d2f7ff;  /* light variant: 20% --cyan on white */
   --grad: linear-gradient(120deg, var(--red-deep) 0%, var(--red) 45%, var(--red-2) 100%);
   --on-ink: #f4f3ef;

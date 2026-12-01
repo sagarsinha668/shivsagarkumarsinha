@@ -7,7 +7,7 @@ Read `brand.md` before touching anything visual.
 
 A static portfolio for Shiv Sagar Kumar Sinha (full-stack software developer) aimed at recruiters
 and hiring managers: one long homepage plus one case-study page per engineering story.
-Astro, deployed to Netlify. **Canonical origin: `https://shivsagarkumarsinha.netlify.app`**, set once
+Astro, deployed to Vercel (`vercel.json`: redirects, headers). **Canonical origin: `https://shivsagarkumarsinha.vercel.app`**, set once
 in `astro.config.mjs` (`site`). Never hard-code another domain.
 
 ## Commands
@@ -33,7 +33,7 @@ npm run preview
    with it, project screenshots end with "built by …". No empty alts.
 5. **Colours, fonts, spacing only from tokens** in `src/styles/global.css`. Accent is
    `--red` (#c7001f, the only accent; no blue) and `--grad`; `--red-2` for red on ink.
-   One owner exception: `--cyan-soft` (light #20d5fe) as the Namo Laundry card background in Work.
+   One owner exception: `--cyan-soft` (light #20d5fe) as the Laundrify card background in Work.
 6. **Light theme only** (owner decision, Nov 2026).
 7. **Accessibility:** semantic HTML, one `<h1>` per page, alt text, visible focus, keyboard reachable,
    `prefers-reduced-motion` respected. SplitText must use `aria: 'none'`.
@@ -63,7 +63,7 @@ src/
   components/            one file per section
   pages/index.astro      homepage section order + FAQPage JSON-LD + LCP preload
   pages/projects/[slug].astro  case studies (CreativeWork + BreadcrumbList JSON-LD)
-  pages/404.astro        noindex, real 404 on Netlify
+  pages/404.astro        noindex; Vercel serves dist/404.html for unknown URLs
   pages/sitemap.xml.ts   generated from content
   pages/llms.txt.ts      plain-text profile for AI assistants, generated from content
 scripts/                 one-off asset generators (install their tools temporarily, delete afterwards)

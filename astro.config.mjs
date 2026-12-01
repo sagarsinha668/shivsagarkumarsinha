@@ -2,7 +2,7 @@
 
 // One canonical origin for canonical tags, sitemap, JSON-LD and OG images. Change it here only.
 export default defineConfig({
-  site: 'https://shivsagarkumarsinha.netlify.app',
+  site: 'https://shivsagarkumarsinha.vercel.app',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' }, // no render-blocking CSS request -> faster FCP
   // Self-hosted at build time, with metric-matched fallbacks so text doesn't shift when fonts load (CLS)

@@ -120,14 +120,14 @@ export type CaseStudy = {
 // The three engineering stories. Each gets its own indexable page at /projects/<slug>/
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'ayurvishwa-crm',
+    slug: 'special-hospital',
     index: '01',
-    name: 'Ayurvishwa CRM',
-    title: 'Ayurvishwa CRM: a clinic management system',
-    seoTitle: 'Ayurvishwa CRM Case Study: MERN Clinic Software | Shiv Sagar',
+    name: 'Special Hospital',
+    title: 'Special Hospital: a hospital management system',
+    seoTitle: 'Special Hospital: MERN Hospital Management CRM | Shiv Sagar',
     seoDescription:
       'Clinic management CRM built with React 19, Node.js, Express 5 and MongoDB: no double bookings, five role-based dashboards and real-time metrics.',
-    keywords: ['Clinic management system', 'Healthcare CRM', 'MERN stack case study', 'React', 'Node.js', 'Express', 'MongoDB', 'Optimistic locking', 'Role-based access control'],
+    keywords: ['Hospital management system', 'Clinic management system', 'Healthcare CRM', 'MERN stack case study', 'React', 'Node.js', 'Express', 'MongoDB', 'Optimistic locking', 'Role-based access control'],
     kind: 'CRM · Clinic management',
     industry: 'Healthcare',
     summary: 'Appointments, staff and patient records for an Ayurvedic clinic group, with a booking engine that cannot double-book.',
@@ -169,17 +169,17 @@ export const caseStudies: CaseStudy[] = [
     security: ['JWT sessions', 'Authorisation middleware on every API route', 'Route guards per role in the UI'],
     outcome: ['Five isolated role dashboards', '8+ aggregation pipelines for real-time metrics', 'Double booking prevented at the database level', 'Live demo on Vercel'],
     stack: ['React 19', 'TypeScript', 'Node.js', 'Express 5', 'MongoDB', 'JWT'],
-    url: 'https://hospital-management-system-phi-three.vercel.app',
+    url: 'https://hospital-management-system-phi-three.vercel.app/admin',
     repo: 'https://github.com/sagarsinha668/Hospital-Management-System',
     image: hospital,
-    imageAlt: 'Ayurvishwa CRM admin dashboard listing clinics in Nashik, Pune and Mumbai with booking slots',
+    imageAlt: 'Special Hospital admin dashboard listing clinics in Nashik, Pune and Mumbai with booking slots',
   },
   {
-    slug: 'namo-laundry',
+    slug: 'laundrify',
     index: '02',
-    name: 'Namo Laundry',
-    title: 'Namo Laundry: a franchise POS and CRM',
-    seoTitle: 'Namo Laundry: Laundry POS & CRM Case Study | Shiv Sagar',
+    name: 'Laundrify',
+    title: 'Laundrify: a franchise POS and CRM',
+    seoTitle: 'Laundrify: Laundry POS & CRM Case Study | Shiv Sagar',
     seoDescription:
       'Multi-store laundry POS and CRM in React, TypeScript, Node.js and MongoDB: exact GST billing, gapless invoices, retry-safe payments, garment tracking.',
     keywords: ['Laundry POS software', 'Laundry management system', 'Retail POS', 'CRM development', 'GST billing software', 'React', 'TypeScript', 'Node.js', 'MongoDB', 'Idempotent payments'],
@@ -241,7 +241,7 @@ export const caseStudies: CaseStudy[] = [
     url: 'https://laundrify-igm9.onrender.com/',
     repo: 'https://github.com/sagarsinha668/Laundrify',
     image: laundrify,
-    imageAlt: 'Namo Laundry POS dashboard with revenue, outstanding amount, order status and the delivery plan',
+    imageAlt: 'Laundrify POS dashboard with revenue, outstanding amount, order status and the delivery plan',
   },
   {
     slug: 'suitup-erp',
@@ -322,7 +322,7 @@ export const projectGroups: { title: string; note: string; stacked?: boolean; it
     title: 'CRM & ERP projects',
     note: 'Business systems with real money, bookings and data. Laundrify and the hospital CRM are open on GitHub; other CRMs and ERPs are under NDA.',
     stacked: true,
-    items: [cs('ayurvishwa-crm'), cs('namo-laundry'), cs('suitup-erp')],
+    items: [cs('special-hospital'), cs('laundrify'), cs('suitup-erp')],
   },
   {
     title: 'React & Astro projects',
@@ -374,7 +374,7 @@ export const experience = [
     org: 'Tests & Funnels',
     text: 'Full-stack business systems, client websites and e-commerce storefronts, from data modelling to deployment.',
     points: [
-      'Built Ayurvishwa CRM, SuitUP ERP, Namo Laundry POS and WillLikho AI.',
+      'Built Special Hospital CRM, SuitUP ERP, Laundrify POS and WillLikho AI.',
       'WordPress sites for Manufyn, Ayurvishwa and Javitri Hospital.',
       'Shopify storefronts for Stickler, Sparclights and Ayurvishwa Shop.',
     ],
