@@ -2,8 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/projects/ayurvishwa-crm/:path*", "destination": "/projects/special-hospital/", "permanent": true },
-    { "source": "/projects/namo-laundry/:path*", "destination": "/projects/laundrify/", "permanent": true }
+    { "source": "/projects/ayurvishwa-crm", "destination": "/projects/special-hospital/", "permanent": true },
+    { "source": "/projects/ayurvishwa-crm/", "destination": "/projects/special-hospital/", "permanent": true },
+    { "source": "/projects/namo-laundry", "destination": "/projects/laundrify/", "permanent": true },
+    { "source": "/projects/namo-laundry/", "destination": "/projects/laundrify/", "permanent": true }
   ],
   "headers": [
     {
