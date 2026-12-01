@@ -120,15 +120,17 @@ const jsonLd = {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Google Tag Manager (GA4, Clarity): loads on first interaction or after 8 s, never during page load -->
+    <!-- Google Tag Manager GTM-TVZBPXTB (GA4, Clarity): loads on first interaction or after 8 s, never during page load -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
       (function () {
         var done = false, ev = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'];
         function gtm() {
           if (done) return; done = true;
           ev.forEach(function (t) { removeEventListener(t, gtm); });
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T7TQ2JSH');
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TVZBPXTB');
         }
         ev.forEach(function (t) { addEventListener(t, gtm, { passive: true, once: true }); });
         addEventListener('load', function () { setTimeout(gtm, 8000); });
