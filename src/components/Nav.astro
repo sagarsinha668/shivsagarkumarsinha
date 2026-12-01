@@ -21,7 +21,7 @@ import { nav, person } from '../data/content';
       <a class="btn btn-line btn-mono cta" href={person.phoneHref} data-track="call_click"><Icon name="Phone" />Call</a>
       <a class="btn btn-ink btn-mono cta" href={person.resume} target="_blank" rel="noopener" data-track="resume_download"><Icon name="Download" />Resume</a>
       <a class="icon-m call-m" href={person.phoneHref} data-track="call_click" aria-label={`Call ${person.phone}`}><Icon name="Phone" /></a>
-      <a class="icon-m res-m" href={person.resume} target="_blank" rel="noopener" data-track="resume_download" aria-label="Download résumé (PDF)"><Icon name="Download" /></a>
+      <a class="icon-m res-m" href={person.resume} target="_blank" rel="noopener" data-track="resume_download" aria-label="Download resume (PDF)"><Icon name="Download" /></a>
       <button class="burger mono" type="button" aria-expanded="false" aria-controls="menu" data-burger>
         <span class="b-open">Menu</span><span class="b-close">Close</span>
       </button>
@@ -38,7 +38,7 @@ import { nav, person } from '../data/content';
       <div class="sheet-foot mono">
         <a href={person.whatsapp} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp <Icon name="ArrowUpRight" /></a>
         <a href={person.phoneHref} data-track="call_click">Call <Icon name="ArrowUpRight" /></a>
-        <a href={person.resume} target="_blank" rel="noopener" data-track="resume_download">Résumé <Icon name="ArrowUpRight" /></a>
+        <a href={person.resume} target="_blank" rel="noopener" data-track="resume_download">Resume <Icon name="ArrowUpRight" /></a>
       </div>
     </nav>
   </div>
@@ -73,7 +73,7 @@ import { nav, person } from '../data/content';
   .cta { --h: 38px; padding-inline: 16px; }
   .cta:hover :global(svg) { transform: none; }
   .right { gap: var(--s2); }
-  /* Phone / tablet: round call + résumé buttons beside Menu */
+  /* Phone / tablet: round call + resume buttons beside Menu */
   .icon-m { display: none; width: 40px; height: 40px; border-radius: 50%; color: #fff; place-items: center; transition: transform 0.2s var(--ease); }
   .icon-m:active { transform: scale(0.94); }
   .icon-m :global(svg) { width: 17px; height: 17px; }
