@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { Font, getImage } from 'astro:assets';
 import { person, seo } from '../data/content';
 import photo from '../assets/me/smile.webp';
+import heroShot from '../assets/og/hero.webp'; // scripts/og.mjs: the hero section at 1200x630
 
 interface Props {
   title: string;
@@ -14,15 +15,15 @@ interface Props {
   noindex?: boolean;
   /** <meta name="keywords">; the person's name is added */
   keywords?: string[];
-  /** Share image (Open Graph / Twitter); defaults to the portrait */
+  /** Share image (Open Graph / Twitter); defaults to the hero section capture */
   image?: ImageMetadata;
   imageAlt?: string;
 }
-const { title, description, graph = [], pageType = 'WebPage', noindex = false, keywords, image, imageAlt = person.brand } = Astro.props;
+const { title, description, graph = [], pageType = 'WebPage', noindex = false, keywords, image, imageAlt = `${person.brand}: portfolio homepage with name, role and 3D avatar` } = Astro.props;
 
 const site = Astro.site!.href; // trailing slash
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = await getImage({ src: image ?? photo, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: image ? 72 : 80 });
+const og = await getImage({ src: image ?? heroShot, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpeg', quality: image ? 72 : 82 });
 const avatar = await getImage({ src: photo, width: 800, height: 800, fit: 'cover', position: 'top', format: 'jpeg', quality: 80 });
 const ogUrl = new URL(og.src, Astro.site).href;
 

@@ -59,7 +59,7 @@ src/
   data/avatar.ts         the frame list and the rest frame
   scripts/ash.ts         About photo: glyphs -> photo -> ASCII dust (three.js, lazy)
   layouts/Base.astro     <head>: per-page title, description, keywords, canonical, OG/Twitter (share image per page:
-                         case studies use their screenshot), JSON-LD graph, fonts, GTM, click tracking
+                         case studies use their screenshot, other pages the hero capture), JSON-LD graph, fonts, GTM, click tracking
   components/            one file per section
   pages/index.astro      homepage section order + FAQPage JSON-LD + LCP preload
   pages/projects/[slug].astro  case studies (CreativeWork + BreadcrumbList JSON-LD)
@@ -70,6 +70,7 @@ scripts/                 one-off asset generators (install their tools temporari
   avatar_frames.py       two avatar keyframes -> src/assets/avatar/f00..f23.webp (OpenCV, see header)
   ascii.mjs              Letsbuild.png (transparent cutout) -> src/data/ascii.ts, Contact text-art with colour lens
   shots.mjs              full-page screenshots of the live sites (installed Chrome, DevTools protocol) -> src/assets/showcase/*.webp
+  og.mjs                 homepage share image: the live hero section at 1200x630 -> src/assets/og/hero.webp (re-run after hero changes)
 public/                  favicon, resume PDF, robots.txt
 _old-site-backup/        previous version of src/, safe to delete
 ```
