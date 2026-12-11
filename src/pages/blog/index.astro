@@ -1,0 +1,203 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { blogs } from '../../data/blogs';
+import { person } from '../../data/content';
+
+const PAGE_SIZE = 6;
+const site = Astro.site!.href;
+const url = new URL('/blog/', Astro.site).href;
+const total = blogs.length;
+const initialShown = Math.min(PAGE_SIZE, total);
+const leadCover = blogs[0]?.cover;
+
+const graph = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    name: 'Engineering & Technical SEO Blog | Shiv Sagar Kumar Sinha',
+    description:
+      'Daily notes on full-stack engineering, MERN architecture, Astro, Shopify, PostgreSQL, and technical SEO from Shiv Sagar Kumar Sinha.',
+    url,
+    isPartOf: { '@id': `${site}#website` },
+    author: { '@id': `${site}#person` },
+    inLanguage: 'en-IN',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Blogs', item: url },
+    ],
+  },
+];
+---
+<Base
+  title="Engineering & Technical SEO Blog | Shiv Sagar Kumar Sinha"
+  description="Short, practical notes on MERN, TypeScript, Astro, PostgreSQL, AI tooling, and technical SEO updates — written from real production work."
+  keywords={['Technical SEO blog', 'MERN stack blog', 'Full stack developer blog', 'Astro SEO', 'React', 'Node.js', 'PostgreSQL']}
+  image={leadCover?.src}
+  imageAlt={leadCover?.alt}
+  graph={graph}
+>
+  <Nav />
+  <main id="main" class="blog-index">
+    <header class="wrap intro">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol><li><a href="/" class="ulink">Home</a></li><li aria-current="page">Blogs</li></ol>
+      </nav>
+      <span class="label"><b>[BLOG]</b> Engineering notes &amp; SEO</span>
+      <h1 data-split>Notes from the <span class="hl">stack.</span></h1>
+      <p class="lead">Short field notes on full-stack engineering, live technical SEO shifts, and the decisions that keep production software predictable.</p>
+    </header>
+
+    <section class="wrap list-wrap" aria-labelledby="posts-heading">
+      <h2 id="posts-heading" class="sr-only">Published blog posts</h2>
+
+      {total === 0 ? (
+        <p class="empty mono">No articles published yet. Check back soon.</p>
+      ) : (
+        <>
+          <ol class="grid" data-blog-grid>
+            {blogs.map((post, i) => {
+              const hiddenInitially = i >= PAGE_SIZE;
+              return (
+                <li
+                  class="item"
+                  data-blog-card
+                  hidden={hiddenInitially}
+                  data-reveal={hiddenInitially ? undefined : true}
+                >
+                  <article class="card">
+                    <a href={`/blog/${post.slug}/`} class="card-link">
+                      <div class="shot">
+                        <Image
+                          src={post.cover.src}
+                          alt={post.cover.alt}
+                          widths={[480, 760]}
+                          sizes="(max-width: 760px) 92vw, (max-width: 1120px) 46vw, 400px"
+                          loading={i < 3 ? 'eager' : 'lazy'}
+                        />
+                      </div>
+                      <div class="meta mono">
+                        <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                        <span>{post.category}</span>
+                        <time datetime={post.publishedAt}>{post.publishedAt}</time>
+                        <span>{post.readingTime}</span>
+                      </div>
+                      <h3>{post.title}</h3>
+                      <p class="summary">{post.summary}</p>
+                      <ul class="tags" aria-label="Topics">
+                        {post.keywords.slice(0, 3).map((kw) => <li class="chip">{kw}</li>)}
+                      </ul>
+                      <span class="read mono ulink">Read article <Icon name="ArrowRight" /></span>
+                    </a>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div class="pager">
+            <p class="status mono" data-blog-status aria-live="polite">
+              Showing {initialShown} of {total} {total === 1 ? 'article' : 'articles'}
+            </p>
+            <button
+              type="button"
+              class="btn btn-line"
+              data-load-more
+              hidden={total <= PAGE_SIZE}
+            >
+              Load more (<span data-load-remaining>{Math.max(0, total - PAGE_SIZE)}</span> remaining)
+              <Icon name="ArrowDown" />
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+
+    <section class="wrap cta" aria-labelledby="blog-cta">
+      <h2 id="blog-cta">Need this kind of engineering on your <span class="hl">team?</span></h2>
+      <div class="btns">
+        <a href={person.whatsapp} class="btn btn-ink" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp me <Icon name="ArrowUpRight" /></a>
+        <a href="/#work" class="btn btn-line">See projects <Icon name="ArrowRight" /></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  const PAGE_SIZE = 6;
+  const grid = document.querySelector<HTMLElement>('[data-blog-grid]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-load-more]');
+  const status = document.querySelector<HTMLElement>('[data-blog-status]');
+  const remainingEl = document.querySelector<HTMLElement>('[data-load-remaining]');
+
+  if (grid && btn) {
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-blog-card]')];
+    let shown = Math.min(PAGE_SIZE, cards.length);
+
+    btn.addEventListener('click', () => {
+      const nextShown = Math.min(cards.length, shown + PAGE_SIZE);
+      for (let i = shown; i < nextShown; i++) {
+        cards[i].hidden = false;
+        cards[i].classList.add('is-revealed');
+      }
+      shown = nextShown;
+
+      if (status) {
+        status.textContent = `Showing ${shown} of ${cards.length} ${cards.length === 1 ? 'article' : 'articles'}`;
+      }
+      const left = cards.length - shown;
+      if (remainingEl) remainingEl.textContent = String(Math.max(0, left));
+      if (left <= 0) btn.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .blog-index { padding-top: 120px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: var(--s7); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--line-2); }
+  .crumbs [aria-current] { color: var(--ink); }
+  h1 { font-size: clamp(2.8rem, 7vw, 7rem); letter-spacing: -0.06em; line-height: 0.92; margin-top: var(--s5); max-width: 14ch; }
+  .intro .lead { margin-top: var(--s6); max-width: 48ch; }
+
+  .list-wrap { margin-top: var(--s9); }
+  .empty { padding: var(--s7); border: 1px dashed var(--line-2); border-radius: var(--radius); color: var(--muted); text-align: center; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
+  .item[hidden] { display: none; }
+  .item.is-revealed { animation: card-in 0.45s var(--ease) both; }
+  @keyframes card-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .card { height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .card:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgb(13 13 15 / 0.35); }
+  .card-link { display: flex; flex-direction: column; height: 100%; padding: var(--s4); gap: var(--s4); }
+  .shot { aspect-ratio: 16 / 9; border-radius: calc(var(--radius) - 6px); overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); }
+  .shot :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .card:hover .shot :global(img) { transform: scale(1.02); }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .meta .idx { color: var(--red); font-weight: 500; }
+  .card h3 { font-size: clamp(1.2rem, 1.5vw, 1.45rem); letter-spacing: -0.03em; line-height: 1.12; }
+  .summary { font-size: var(--fs-small); color: var(--ink-2); line-height: 1.55; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .read { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); font-weight: 500; align-self: flex-start; padding-bottom: 2px; }
+  .read :global(svg) { width: 14px; height: 14px; }
+
+  .pager { margin-top: var(--s8); padding-top: var(--s6); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); }
+  .pager [hidden] { display: none; }
+  .status { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+  .cta { padding-block: var(--section); }
+  .cta h2 { font-size: var(--fs-h2); max-width: 16ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+  @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+</style>

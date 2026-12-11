@@ -1,0 +1,235 @@
+---
+// One static, indexable blog post page: /blog/<slug>/
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { blogs } from '../../data/blogs';
+import { person } from '../../data/content';
+
+export function getStaticPaths() {
+  return blogs.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const site = Astro.site!.href;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const i = blogs.findIndex((x) => x.slug === post.slug);
+const related = blogs.filter((x) => x.slug !== post.slug).slice(0, 3);
+const next = blogs.length > 1 ? blogs[(i + 1) % blogs.length] : null;
+
+const words = [
+  post.summary,
+  ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.bullets ?? [])]),
+]
+  .join(' ')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+
+const titleWords = post.title.split(' ');
+const titleHead = titleWords.slice(0, -1).join(' ');
+const titleLast = titleWords.at(-1) ?? '';
+
+const graph = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    name: post.title,
+    description: post.seoDescription,
+    url,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    wordCount: words,
+    articleSection: post.category,
+    keywords: post.keywords.join(', '),
+    author: { '@id': `${site}#person` },
+    publisher: { '@id': `${site}#person` },
+    isPartOf: { '@id': `${site}#website` },
+    inLanguage: 'en-IN',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+      { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${site}blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  },
+];
+---
+<Base
+  title={post.seoTitle}
+  description={post.seoDescription}
+  keywords={post.keywords}
+  image={post.cover.src}
+  imageAlt={post.cover.alt}
+  graph={graph}
+>
+  <Nav />
+  <main id="main" class="post">
+    <header class="wrap intro">
+      <nav aria-label="Breadcrumb" class="crumbs mono">
+        <ol>
+          <li><a href="/" class="ulink">Home</a></li>
+          <li><a href="/blog/" class="ulink">Blogs</a></li>
+          <li aria-current="page">{post.category}</li>
+        </ol>
+      </nav>
+      <span class="label"><b>[BLOG]</b> {post.category} · {post.publishedAt}</span>
+      <h1 data-split>{titleHead} <span class="hl">{titleLast}</span></h1>
+      <p class="lead">{post.summary}</p>
+
+      <dl class="meta">
+        <div><dt>Topic</dt><dd>{post.category}</dd></div>
+        <div><dt>Published</dt><dd><time datetime={post.publishedAt}>{post.publishedAt}</time></dd></div>
+        <div><dt>Reading time</dt><dd>{post.readingTime}</dd></div>
+        <div><dt>Focus keywords</dt><dd>{post.keywords.slice(0, 3).join(', ')}</dd></div>
+      </dl>
+    </header>
+
+    <figure class="wrap shot" data-reveal>
+      <Image
+        src={post.cover.src}
+        alt={post.cover.alt}
+        widths={[640, 1024, 1440]}
+        sizes="(max-width: 1360px) 92vw, 1260px"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption class="mono">{post.cover.caption}</figcaption>
+    </figure>
+
+    <article class="wrap body">
+      {post.sections.map((sec, idx) => {
+        const inlineImg = post.gallery[idx];
+        return (
+          <>
+            <section aria-labelledby={`sec-${idx}`}>
+              <h2 id={`sec-${idx}`}><span class="mono">{String(idx + 1).padStart(2, '0')}</span>{sec.heading}</h2>
+              <div class="sec-copy">
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+                {sec.code && (
+                  <pre class="code mono" aria-label={`${sec.code.lang} snippet`}><code>{sec.code.snippet}</code></pre>
+                )}
+                {sec.bullets && (
+                  <ul class="ticks">{sec.bullets.map((b) => <li><Icon name="Check" />{b}</li>)}</ul>
+                )}
+              </div>
+            </section>
+            {inlineImg && (
+              <figure class="inline-shot" data-reveal>
+                <Image
+                  src={inlineImg.src}
+                  alt={inlineImg.alt}
+                  widths={[640, 1024, 1280]}
+                  sizes="(max-width: 1360px) 92vw, 1120px"
+                  loading="lazy"
+                />
+                <figcaption class="mono">{inlineImg.caption}</figcaption>
+              </figure>
+            )}
+          </>
+        );
+      })}
+
+      {post.gallery.slice(post.sections.length).map((extraImg) => (
+        <figure class="inline-shot" data-reveal>
+          <Image
+            src={extraImg.src}
+            alt={extraImg.alt}
+            widths={[640, 1024, 1280]}
+            sizes="(max-width: 1360px) 92vw, 1120px"
+            loading="lazy"
+          />
+          <figcaption class="mono">{extraImg.caption}</figcaption>
+        </figure>
+      ))}
+    </article>
+
+    {related.length > 0 && (
+      <aside class="wrap related" aria-labelledby="more-blogs">
+        <h2 id="more-blogs" class="label"><b>[+]</b> More from the blog</h2>
+        <ul>
+          {related.map((r, k) => (
+            <li>
+              <a href={`/blog/${r.slug}/`} class="rel">
+                <span class="mono">{String(k + 1).padStart(2, '0')}</span>
+                <b>{r.title}</b>
+                <span class="k">{r.category}</span>
+                <Icon name="ArrowRight" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <section class="wrap cta" aria-labelledby="post-cta">
+      <h2 id="post-cta">Want this kind of engineering on your <span class="hl">team?</span></h2>
+      <div class="btns">
+        <a href={person.whatsapp} class="btn btn-ink" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp me <Icon name="ArrowUpRight" /></a>
+        <a href={next ? `/blog/${next.slug}/` : '/blog/'} class="btn btn-line">
+          {next ? `Next: ${next.category}` : 'All blogs'}
+          <Icon name="ArrowRight" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .post { padding-top: 120px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: var(--s7); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; color: var(--line-2); }
+  .crumbs [aria-current] { color: var(--ink); }
+  h1 { font-size: clamp(2.4rem, 5.4vw, 5.2rem); letter-spacing: -0.05em; line-height: 0.96; margin-top: var(--s5); max-width: 18ch; }
+  .intro .lead { margin-top: var(--s6); max-width: 52ch; }
+
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--s8); border-top: 1px solid var(--line-2); }
+  .meta div { padding: var(--s4) var(--s4) var(--s4) 0; }
+  .meta div + div { padding-left: var(--s4); border-left: 1px solid var(--line); }
+  .meta dt { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .meta dd { margin-top: 6px; font-size: var(--fs-small); color: var(--ink-2); }
+
+  .shot { margin-top: var(--s8); }
+  .shot :global(img), .inline-shot :global(img) { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--card); }
+  .shot figcaption, .inline-shot figcaption { margin-top: var(--s3); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .body { margin-top: var(--section); display: grid; gap: clamp(48px, 7vw, 88px); }
+  .body > section { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s6); align-items: start; }
+  .body h2 { font-size: var(--fs-h3); letter-spacing: -0.035em; display: flex; gap: 14px; align-items: baseline; position: sticky; top: 100px; }
+  .body h2 .mono { font-size: var(--fs-label); color: var(--red); letter-spacing: 0; font-weight: 500; }
+  .sec-copy { display: grid; gap: var(--s4); }
+  .sec-copy p { color: var(--ink-2); max-width: 62ch; }
+  .code { background: var(--ink); color: var(--on-ink); padding: var(--s5); border-radius: var(--radius); overflow-x: auto; font-size: 0.84rem; line-height: 1.55; max-width: 64ch; }
+  .ticks { display: grid; gap: var(--s3); margin-top: var(--s2); max-width: 62ch; }
+  .ticks li { display: flex; gap: 12px; font-size: 1rem; padding-bottom: var(--s3); border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .ticks :global(svg) { width: 18px; height: 18px; flex-shrink: 0; margin-top: 4px; color: var(--red); }
+
+  .related { margin-top: var(--section); }
+  .related ul { margin-top: var(--s5); border-top: 1px solid var(--line-2); }
+  .rel { display: grid; grid-template-columns: 48px 1fr auto 24px; gap: var(--s4); align-items: center; padding-block: var(--s5); border-bottom: 1px solid var(--line); transition: color 0.3s, padding 0.5s var(--ease); }
+  .rel:hover { color: var(--red); padding-inline: var(--s3); }
+  .rel b { font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 500; letter-spacing: -0.03em; }
+  .rel .mono { font-size: var(--fs-label); color: var(--red); }
+  .rel .k { font-family: var(--mono); font-size: var(--fs-label); color: var(--muted); text-transform: uppercase; }
+  .rel :global(svg) { width: 18px; height: 18px; }
+
+  .cta { padding-block: var(--section); }
+  .cta h2 { font-size: var(--fs-h2); max-width: 16ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+  @media (max-width: 860px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .meta div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .meta div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .body > section { grid-template-columns: 1fr; }
+    .body h2 { position: static; }
+    .rel { grid-template-columns: 36px 1fr 20px; }
+    .rel .k { display: none; }
+  }
+</style>
